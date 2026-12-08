@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison de Marie Belle — Luxury Skincare &amp; Body Care</title>
+<meta name="description" content="Maison de Marie Belle: luxury skincare and body care for men and women. Cash on delivery, order via store or WhatsApp.">
+<meta name="theme-color" content="#F9F6F0">
+
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="apple-touch-icon" href="favicon.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#F9F6F0; --sand:#F0E8DD; --white:#FFFFFF;
+  --bronze:#926B43; --gold:#C5A073;
+  --espresso:#2B2118; --brown:#6E5B4B;
+  --ok:#2E6F40; --warn:#9A5B13; --err:#B3402F;
+  --line:rgba(146,107,67,.22);
+  --shadow:0 18px 45px rgba(43,33,24,.10);
+  --serif:'Cormorant Garamond','Cairo',Georgia,serif;
+  --caps:'Cinzel','Cairo',Georgia,serif;
+  --sans:'Montserrat','Cairo',system-ui,sans-serif;
+  --nav-h:64px;
+}
+html[dir="rtl"]{ --serif:'Cairo',Georgia,serif; --caps:'Cairo',Georgia,serif; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--espresso);line-height:1.65;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+.eyebrow{font-family:var(--caps);font-size:.74rem;letter-spacing:.26em;color:var(--bronze);text-transform:uppercase}
+html[dir="rtl"] .eyebrow{letter-spacing:0;font-size:.85rem}
+.title{text-align:center;margin-bottom:38px}
+.title h2{font-size:clamp(2rem,4.5vw,3rem);margin-top:8px}
+.center{text-align:center;margin-top:30px}
+.muted{color:var(--brown);font-size:.8rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border:1px solid var(--bronze);
+  font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.25s;border-radius:2px}
+html[dir="rtl"] .btn{letter-spacing:0;font-size:.85rem}
+.btn-solid{background:var(--bronze);color:var(--white)}
+.btn-solid:hover{background:var(--espresso);border-color:var(--espresso)}
+.btn-line{background:transparent;color:var(--espresso)}
+.btn-line:hover{background:var(--espresso);border-color:var(--espresso);color:var(--white)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 13px;font-size:.7rem}
+.btn.added{background:var(--espresso);border-color:var(--espresso);color:#fff}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.link{font-size:.74rem;text-decoration:underline;color:var(--brown)}
+
+/* ========== HEADER ========== */
+header{position:sticky;top:0;z-index:40;background:rgba(249,246,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px}
+.logo{display:flex;align-items:center}
+.mono{width:52px;height:52px;flex:none;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:'Cinzel',Georgia,serif;color:var(--bronze);font-size:1.05rem;letter-spacing:.06em;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4px var(--line);transition:.4s}
+.logo:hover .mono{transform:rotate(-8deg) scale(1.05)}
+.topnav{display:flex;align-items:center;gap:4px}
+.topnav a,.topnav button{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:10px 15px;border-radius:30px;transition:.25s;white-space:nowrap}
+html[dir="rtl"] .topnav a,html[dir="rtl"] .topnav button{letter-spacing:0;font-size:.88rem}
+.topnav a:hover,.topnav button:hover{background:var(--sand)}
+.topnav .active,.topnav .active:hover{background:var(--espresso);color:var(--cream)}
+.topnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+.pill{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--bronze);color:#fff;font-size:.64rem;display:inline-grid;place-items:center;letter-spacing:0;font-weight:600}
+.pill.alert{background:var(--err)}
+.topnav .active .pill{background:var(--gold);color:var(--espresso)}
+.icon{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;transition:.25s;flex:none}
+.icon:hover{background:var(--sand)}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.badge{position:absolute;top:0;inset-inline-end:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--bronze);color:#fff;font-size:.62rem;display:grid;place-items:center;font-weight:600;line-height:1}
+.badge.alert,.pill.alert{background:var(--err)}
+.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.4)}}
+#menuBtn,.bar-spacer{display:none}
+.bar-spacer{width:42px;height:42px}
+
+/* ========== BOTTOM NAV (mobile) ========== */
+.bottomnav{display:none}
+
+/* ========== VIEWS ========== */
+.view.enter{animation:viewIn .55s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page{padding-top:50px;min-height:calc(100vh - 160px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+
+/* ========== HERO ========== */
+.hero{position:relative;padding:70px 0 86px;overflow:hidden;
+  background:radial-gradient(ellipse at 15% 20%,#fff 0,transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(197,160,115,.45),transparent 55%),linear-gradient(135deg,var(--cream),var(--sand) 55%,#E4D3BC)}
+.hero::before,.hero::after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%;pointer-events:none;animation:spin 60s linear infinite}
+.hero::before{width:520px;height:520px;inset-inline-start:-200px;top:-160px;border-style:dashed}
+.hero::after{width:420px;height:420px;inset-inline-end:-140px;bottom:-190px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero-text{text-align:start;animation:rise .9s ease both}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);font-family:var(--caps);letter-spacing:.04em;margin:14px 0;
+  background:linear-gradient(100deg,var(--espresso) 20%,var(--bronze) 45%,var(--gold) 50%,var(--espresso) 75%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.35}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.hero-text p{max-width:520px;margin-bottom:30px;color:var(--brown)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-art{position:relative;height:440px;animation:rise 1.1s .15s ease both}
+.hero-art img{position:absolute;object-fit:cover;aspect-ratio:4/5;border-radius:200px 200px 14px 14px;box-shadow:0 26px 50px rgba(43,33,24,.18);border:6px solid #fff;animation:float 6s ease-in-out infinite}
+.hero-art .a1{width:50%;inset-inline-start:25%;top:0;z-index:2}
+.hero-art .a2{width:38%;inset-inline-start:0;top:34%;animation-delay:-2s}
+.hero-art .a3{width:38%;inset-inline-end:0;top:40%;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.spark{position:absolute;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);animation:twinkle 3s ease-in-out infinite;z-index:3}
+.spark.s1{top:8%;inset-inline-start:14%}
+.spark.s2{bottom:10%;inset-inline-end:42%;animation-delay:-1.5s;width:7px;height:7px}
+@keyframes twinkle{0%,100%{opacity:.2;transform:rotate(45deg) scale(.6)}50%{opacity:1;transform:rotate(45deg) scale(1.2)}}
+
+/* ========== MARQUEE ========== */
+.mq-section{padding-bottom:60px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;direction:ltr;animation:mq var(--dur,40s) linear infinite;padding:12px 0 18px}
+.marquee:hover .mq-track,.marquee:active .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{width:200px;margin-right:18px;background:#fff;border:1px solid var(--line);text-align:start;transition:.3s;flex:none}
+.mq-item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.mq-item img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.mq-item span{display:block;padding:0 12px}
+.mq-name{font-family:'Cormorant Garamond','Cairo',serif;font-size:1.1rem;font-weight:600;padding-top:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq-price{color:var(--bronze);font-weight:600;font-size:.9rem;padding-bottom:12px!important}
+
+/* ========== COLLECTIONS ========== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.coll{position:relative;min-height:330px;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:start;overflow:hidden;border:1px solid var(--line)}
+.coll.in{transition:transform .4s,box-shadow .4s}
+.coll:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.coll-him{background:linear-gradient(150deg,#5A4433,var(--espresso));color:var(--cream)}
+.coll-her{background:linear-gradient(150deg,#FFF9F1,#E6D0B4)}
+.coll .big{position:absolute;inset-inline-end:20px;top:0;font-family:'Cinzel',Georgia,serif;font-size:8.5rem;opacity:.12;transition:transform .8s}
+.coll:hover .big{transform:translateY(12px) scale(1.08)}
+.coll h3{font-size:2.5rem}
+.coll p{max-width:340px;margin:6px 0 18px;font-size:.88rem}
+.coll em{font-style:normal;font-size:.72rem;letter-spacing:.2em;border-bottom:1px solid var(--gold);padding-bottom:4px}
+html[dir="rtl"] .coll em{letter-spacing:0;font-size:.85rem}
+
+/* ========== CATALOG ========== */
+.catalog{background:var(--sand)}
+.search{position:relative;max-width:560px;margin:0 auto 22px}
+.search svg{position:absolute;top:50%;inset-inline-start:16px;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.6}
+.search input{width:100%;padding:14px 18px;padding-inline-start:46px;border:1px solid var(--line);background:#fff;border-radius:30px;font-size:16px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{padding:9px 20px;border:1px solid var(--line);background:var(--cream);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;transition:.2s;border-radius:30px}
+html[dir="rtl"] .tab{letter-spacing:0;font-size:.85rem}
+.tab.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s;animation:rise .5s ease both}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.pic{position:relative;aspect-ratio:1/1.05;overflow:hidden;background:var(--cream)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .pic img{transform:scale(1.05)}
+.tags{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;background:rgba(255,255,255,.92);border:1px solid var(--line)}
+html[dir="rtl"] .tag{letter-spacing:0;font-size:.72rem}
+.tag.best{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.info{padding:18px;display:flex;flex-direction:column;flex:1;gap:5px}
+.info h3{font-size:1.3rem}
+.stars{color:var(--gold);font-size:.82rem;letter-spacing:2px}
+.price{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--bronze);margin-top:auto}
+.empty{text-align:center;color:var(--brown);padding:32px 0}
+.empty .btn{margin-top:16px}
+
+/* ========== STORY / CTA / FOOTER ========== */
+.story{text-align:center}
+.story p{max-width:720px;margin:0 auto 14px;color:var(--brown)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.pillar{background:#fff;border:1px solid var(--line);padding:28px;text-align:start}
+.pillar h3{font-size:1.35rem;margin-bottom:8px}
+.pillar p{font-size:.85rem;margin:0!important}
+.cta-band{background:linear-gradient(150deg,#5A4433,var(--espresso));color:var(--cream);text-align:center;padding:70px 0}
+.cta-band h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.cta-band p{opacity:.85;margin-bottom:24px}
+.cta-band .btn-solid{background:var(--gold);border-color:var(--gold);color:var(--espresso)}
+.cta-band .btn-solid:hover{background:var(--cream);border-color:var(--cream)}
+footer{background:var(--espresso);color:var(--sand);padding:44px 0 26px}
+.foot{display:flex;align-items:center;gap:18px;justify-content:center;text-align:start}
+.foot b{font-family:'Cinzel',serif;letter-spacing:.12em;font-size:.9rem}
+.foot p{font-size:.8rem;opacity:.8}
+.mono-light{box-shadow:none;color:var(--gold)}
+.copy{border-top:1px solid rgba(197,160,115,.25);margin-top:26px;padding-top:18px;text-align:center;font-size:.74rem;opacity:.75}
+.float-wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.22);transition:.25s;animation:pulse 2.6s infinite}
+.float-wa:hover{transform:scale(1.07)}
+.float-wa svg{width:28px;height:28px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* ========== CONTACT ========== */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.c-card{background:#fff;border:1px solid var(--line);padding:26px;text-align:start;transition:.3s;display:block}
+a.c-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.c-ic{width:48px;height:48px;border-radius:50%;background:var(--sand);display:grid;place-items:center;margin-bottom:14px}
+.c-ic svg{width:22px;height:22px;fill:none;stroke:var(--bronze);stroke-width:1.6}
+.c-wa .c-ic{background:#25D366}
+.c-wa .c-ic svg{fill:#fff;stroke:none}
+.c-card h3{font-size:1.4rem;margin-bottom:6px}
+.c-card p,.c-card li{font-size:.86rem;color:var(--brown)}
+.c-card em{display:inline-block;margin-top:10px;font-style:normal;font-weight:600;color:var(--bronze);border-bottom:1px solid var(--gold)}
+.plist{list-style:none;display:grid;gap:6px}
+.plist li::before{content:"✦ ";color:var(--gold)}
+.msg-form{max-width:620px;margin:34px auto 0;background:#fff;border:1px solid var(--line);padding:26px}
+.msg-form h3{font-size:1.5rem;margin-bottom:14px}
+
+/* ========== CART ========== */
+.cart-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
+.cart-grid.is-empty{grid-template-columns:1fr;max-width:620px;margin:0 auto}
+.cart-box{background:#fff;border:1px solid var(--line);padding:22px}
+.cart-box h3{font-size:1.5rem;margin-bottom:14px}
+.line{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;animation:rise .4s ease both}
+.line img{width:70px;height:74px;object-fit:cover;border-radius:2px}
+.line b{font-family:var(--serif);font-size:1.1rem;display:block;line-height:1.25}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;margin-top:6px}
+.qty button{width:32px;height:32px}
+.qty span{min-width:28px;text-align:center;font-size:.85rem}
+.right{text-align:end}
+.prog{margin-top:16px;font-size:.82rem;color:var(--brown)}
+.prog-track{height:6px;background:var(--sand);border-radius:6px;overflow:hidden;margin-top:6px}
+.prog-track span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--bronze));border-radius:6px;transition:width .6s ease}
+.totals{margin-top:16px;background:var(--cream);border:1px solid var(--line);padding:14px}
+.totals div{display:flex;justify-content:space-between;font-size:.88rem;padding:4px 0}
+.totals .grand{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-size:1.08rem;font-weight:700}
+label{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:12px}
+html[dir="rtl"] label{letter-spacing:0;font-size:.85rem;text-transform:none}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);background:#fff;font-size:16px;letter-spacing:0;text-transform:none;color:var(--espresso);border-radius:2px}
+.invalid{border-color:var(--err)!important}
+.error{color:var(--err);font-size:.82rem;margin-bottom:10px}
+.success-box{background:#eef7f0;border:1px solid rgba(46,111,64,.35);color:var(--ok);padding:14px;border-radius:2px;margin:0 auto 18px;font-size:.9rem;max-width:760px;text-align:center}
+.check{display:flex;align-items:center;gap:10px}
+.check input{display:inline;width:18px;height:18px;margin:0}
+
+/* ========== DRAWER / MODAL ========== */
+.overlay{position:fixed;inset:0;background:rgba(43,33,24,.52);z-index:50;opacity:0;visibility:hidden;transition:.25s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;inset-inline-start:0;height:100%;height:100dvh;width:min(380px,88%);background:var(--cream);z-index:60;display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+html[dir="rtl"] .drawer{transform:translateX(100%)}
+html[dir] .drawer.open{transform:none;visibility:visible}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:1.55rem}
+.panel-body{overflow-y:auto;padding:20px 22px;flex:1}
+.menu-label{font-family:var(--caps);font-size:.68rem;letter-spacing:.2em;color:var(--bronze);text-transform:uppercase;margin:6px 0 10px}
+html[dir="rtl"] .menu-label{letter-spacing:0;font-size:.82rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:30px;padding:4px;background:#fff;margin-bottom:24px}
+.seg button{padding:10px;border-radius:26px;font-weight:600;font-size:.88rem;transition:.25s}
+.seg .on{background:var(--espresso);color:var(--cream)}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--line);background:#fff;margin-bottom:8px;border-radius:4px;font-size:.92rem;text-align:start;transition:.2s}
+.menu-item:hover{border-color:var(--bronze);background:var(--sand)}
+.menu-item svg{width:20px;height:20px;fill:none;stroke:var(--bronze);stroke-width:1.6;flex:none}
+.menu-item .pill{margin-inline-start:auto}
+.menu-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.menu-links a{padding:12px;border:1px solid var(--line);background:#fff;text-align:center;font-size:.85rem;border-radius:4px}
+.menu-links a.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.modal{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-48%);width:min(820px,94%);max-height:90vh;max-height:90dvh;background:var(--cream);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.25s;box-shadow:var(--shadow)}
+.modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:.84rem}
+.admin-item img{width:52px;height:56px;object-fit:cover;flex:none}
+.admin-item .grow{flex:1;min-width:0}
+.admin-item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.order{background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:12px;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.order.is-pending{border-inline-start:4px solid var(--warn)}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;white-space:normal}
+.order select{padding:6px 10px;border:1px solid var(--line);background:var(--cream);font-size:.8rem;border-radius:2px}
+.note{font-size:.82rem;background:var(--sand);border-inline-start:3px solid var(--gold);padding:10px 12px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.img-field{margin-bottom:14px}
+.img-field .lbl{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:8px}
+html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform:none}
+.img-row{display:flex;gap:14px;align-items:flex-start}
+#imgPreview{width:96px;height:102px;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none}
+.img-actions{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.img-actions input{width:100%;padding:10px 12px;border:1px solid var(--line);background:#fff;font-size:16px;border-radius:2px}
+.or{font-size:.72rem;color:var(--brown);text-align:center}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:80;background:var(--espresso);color:var(--cream);padding:11px 20px;font-size:.84rem;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:92%;text-align:center;border-radius:2px}
+.toast.show{opacity:1}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width:860px){
+  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+  .topnav{display:none}
+  #menuBtn,.bar-spacer{display:grid}
+  .bar{min-height:62px}
+  .logo{position:absolute;left:50%;transform:translateX(-50%)}
+  .mono{width:44px;height:44px;font-size:.92rem}
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(43,33,24,.06)}
+  .bottomnav a,.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:500;color:var(--brown);padding:2px 0;transition:.2s}
+  html[dir="rtl"] .bottomnav a,html[dir="rtl"] .bottomnav button{font-size:.72rem}
+  .bottomnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .bn-ic{position:relative;width:50px;height:30px;border-radius:15px;display:grid;place-items:center;transition:.25s}
+  .bn-ic .badge{top:-4px;inset-inline-end:4px}
+  .bottomnav .active{color:var(--bronze);font-weight:600}
+  .bottomnav .active .bn-ic{background:var(--sand)}
+  .float-wa{bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));width:50px;height:50px}
+  .toast{bottom:calc(var(--nav-h) + 80px + env(safe-area-inset-bottom))}
+  .hero{padding:40px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:10px}
+  .hero-text{text-align:center}
+  .hero-text p{margin-inline:auto}
+  .ctas{justify-content:center}
+  .hero-art{height:300px;max-width:360px;width:100%;margin:10px auto 0}
+  .cart-grid,.contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  section{padding:56px 0}
+  .page{padding-top:34px}
+  .duo,.pillars{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .info{padding:11px}
+  .info h3{font-size:1.08rem}
+  .price{font-size:1.3rem}
+  .info .btn{padding:10px 6px;letter-spacing:.06em;font-size:.64rem}
+  html[dir="rtl"] .info .btn{font-size:.78rem}
+  .tags{top:6px;inset-inline-start:6px;gap:4px}
+  .tag{font-size:.54rem;padding:3px 6px}
+  .coll{min-height:250px;padding:26px}
+  .coll h3{font-size:2.1rem}
+  .row2{grid-template-columns:1fr}
+  .mq-item{width:160px;margin-right:12px}
+  .modal{left:0;top:0;width:100%;height:100%;height:100dvh;max-height:none;transform:translateY(16px)}
+  .modal.open{transform:none}
+  .admin-item{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee{overflow-x:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap bar">
+    <button class="icon" id="menuBtn" data-open-menu aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      <span class="badge alert" data-pending hidden>0</span>
+    </button>
+    <a href="#home" class="logo" aria-label="Maison de Marie Belle"><span class="mono">MB</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#home" data-nav="home" data-i18n="navHome">Home</a>
+      <a href="#products" data-nav="products" data-i18n="navProducts">Products</a>
+      <a href="#contact" data-nav="contact" data-i18n="navContact">Contact Us</a>
+      <a href="#cart" data-nav="cart"><span data-i18n="navCart">Cart</span><span class="pill" data-cart-count>0</span></a>
+      <button type="button" data-open-menu>
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        <span data-i18n="navSettings">Settings</span><span class="pill alert" data-pending hidden>0</span>
+      </button>
+    </nav>
+    <span class="bar-spacer" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HOME ===================== -->
+<div class="view" data-view="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Maison de Marie Belle</p>
+        <h1 data-i18n="heroTitle">THE ART OF<br>SELF-CARE</h1>
+        <p data-i18n="heroDesc"></p>
+        <div class="ctas">
+          <a href="#products" class="btn btn-solid" data-filter="men" data-i18n="shopMen">Shop Men</a>
+          <a href="#products" class="btn btn-line" data-filter="women" data-i18n="shopWomen">Shop Women</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="mq-section">
+    <div class="wrap title reveal"><p class="eyebrow" data-i18n="mqEye"></p><h2 data-i18n="mqTitle"></h2></div>
+    <div class="marquee" id="marquee"><div class="mq-track" id="mqTrack"></div></div>
+    <div class="center reveal"><a href="#products" class="btn btn-line" data-filter="all" data-i18n="viewAll"></a></div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="title reveal"><p class="eyebrow" data-i18n="collEye"></p><h2 data-i18n="collTitle"></h2></div>
+      <div class="duo">
+        <a href="#products" class="coll coll-him reveal" data-filter="men">
+          <span class="big">M</span><h3 data-i18n="forHim"></h3>
+          <p data-i18n="forHimDesc"></p><em data-i18n="discoverMen"></em>
+        </a>
+        <a href="#products" class="coll coll-her reveal d1" data-filter="women">
+          <span class="big">W</span><h3 data-i18n="forHer"></h3>
+          <p data-i18n="forHerDesc"></p><em data-i18n="discoverWomen"></em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="wrap">
+      <div class="title reveal"><p class="eyebrow" data-i18n="bestEye"></p><h2 data-i18n="bestTitle"></h2></div>
+      <div class="grid" id="bestGrid"></div>
+      <div class="center"><a href="#products" class="btn btn-solid" data-filter="best" data-i18n="viewAll"></a></div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <div class="title reveal"><p class="eyebrow" data-i18n="storyEye"></p><h2 data-i18n="storyTitle"></h2></div>
+      <p class="reveal" data-i18n="storyP1"></p>
+      <p class="reveal d1" data-i18n="storyP2"></p>
+      <div class="pillars">
+        <div class="pillar reveal"><h3 data-i18n="pil1T"></h3><p data-i18n="pil1D"></p></div>
+        <div class="pillar reveal d1"><h3 data-i18n="pil2T"></h3><p data-i18n="pil2D"></p></div>
+        <div class="pillar reveal d2"><h3 data-i18n="pil3T"></h3><p data-i18n="pil3D"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2 data-i18n="ctaTitle"></h2>
+      <p data-i18n="ctaDesc"></p>
+      <a class="btn btn-solid" data-wa target="_blank" rel="noopener" data-i18n="chatWa"></a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PRODUCTS ===================== -->
+<div class="view" data-view="products" hidden>
+  <section class="catalog page">
+    <div class="wrap">
+      <div class="title"><p class="eyebrow" data-i18n="boutiqueEye"></p><h2 data-i18n="ourProducts"></h2></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="search" dir="auto" data-i18n-ph="searchPh" aria-label="Search products">
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all" data-i18n="tabAll">All</button>
+        <button class="tab" data-filter="women" data-i18n="tabWomen">Women</button>
+        <button class="tab" data-filter="men" data-i18n="tabMen">Men</button>
+        <button class="tab" data-filter="best" data-i18n="tabBest">Best Sellers</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="view" data-view="contact" hidden>
+  <section class="page">
+    <div class="wrap">
+      <div class="title"><p class="eyebrow" data-i18n="contactEye"></p><h2 data-i18n="contactTitle"></h2></div>
+      <div class="contact-grid">
+        <a class="c-card c-wa" data-wa target="_blank" rel="noopener">
+          <span class="c-ic"><svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.1c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg></span>
+          <h3 data-i18n="cWaT"></h3><p data-i18n="cWaD"></p><em data-i18n="chatWa"></em>
+        </a>
+        <a class="c-card" id="phoneLink">
+          <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <h3 data-i18n="cPhoneT"></h3><p data-i18n="cPhoneD"></p><em id="phoneText" dir="ltr"></em>
+        </a>
+        <div class="c-card">
+          <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <h3 data-i18n="cDelT"></h3><p id="cDel"></p>
+        </div>
+        <div class="c-card">
+          <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.400 8.300-8 9-4.600-.7-8-4.500-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3 data-i18n="cPolT"></h3>
+          <ul class="plist"><li data-i18n="pil1D"></li><li data-i18n="polDel"></li><li data-i18n="polCare"></li></ul>
+        </div>
+      </div>
+      <form class="msg-form" id="msgForm">
+        <h3 data-i18n="msgTitle"></h3>
+        <label><span data-i18n="msgName"></span><input name="name" dir="auto" autocomplete="name"></label>
+        <label><span data-i18n="msgText"></span><textarea name="message" rows="4" dir="auto" required></textarea></label>
+        <button class="btn btn-solid btn-block" data-i18n="msgSend"></button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CART ===================== -->
+<div class="view" data-view="cart" hidden>
+  <section class="page">
+    <div class="wrap">
+      <div class="title"><p class="eyebrow">Maison de Marie Belle</p><h2 data-i18n="yourBag"></h2></div>
+      <div id="orderSuccess" class="success-box" hidden></div>
+      <div class="cart-grid" id="cartGrid">
+        <div class="cart-box">
+          <div id="lines"></div>
+          <div id="cartEmpty" class="empty" hidden>
+            <p data-i18n="emptyBag"></p>
+            <a href="#products" class="btn btn-line" data-filter="all" data-i18n="continueShopping"></a>
+          </div>
+          <div id="freeBar" class="prog" hidden></div>
+          <div class="totals" id="totals"></div>
+        </div>
+        <div class="cart-box" id="checkout">
+          <h3 data-i18n="checkoutTitle"></h3>
+          <form id="orderForm" novalidate>
+            <label><span data-i18n="fName"></span><input name="name" dir="auto" autocomplete="name" maxlength="100" required></label>
+            <label><span data-i18n="fPhone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+            <label><span data-i18n="fCity"></span><input name="city" dir="auto" autocomplete="address-level2" maxlength="100" required></label>
+            <label><span data-i18n="fAddress"></span><input name="address" dir="auto" autocomplete="street-address" maxlength="300" required></label>
+            <label><span data-i18n="fNotes"></span><textarea name="notes" dir="auto" rows="2" maxlength="500"></textarea></label>
+            <p class="error" id="formError" hidden></p>
+            <div class="stack">
+              <button type="button" class="btn btn-solid btn-block" id="submitAppOrder" data-i18n="orderInApp"></button>
+              <button type="button" class="btn btn-line btn-block" id="submitWaOrder" data-i18n="orderViaWa"></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono mono-light">MB</span>
+    <div><b>MAISON DE MARIE BELLE</b><p data-i18n="subBrand"></p><p data-i18n="tagline"></p></div>
+  </div>
+  <p class="copy">© <span id="year"></span> Maison de Marie Belle. <span data-i18n="rights"></span></p>
+</footer>
+
+<!-- Mobile bottom navigation -->
+<nav class="bottomnav" aria-label="Main">
+  <a href="#home" data-nav="home"><span class="bn-ic"><svg viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500"/><path d="M5.500 10v10h13V10"/></svg></span><span data-i18n="navHome">Home</span></a>
+  <a href="#products" data-nav="products"><span class="bn-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span><span data-i18n="navProducts">Products</span></a>
+  <a href="#contact" data-nav="contact"><span class="bn-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-i18n="navContact">Contact</span></a>
+  <a href="#cart" data-nav="cart"><span class="bn-ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="badge" data-cart-count hidden>0</span></span><span data-i18n="navCart">Cart</span></a>
+  <button type="button" data-open-menu><span class="bn-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M2 12h3M19 12h3M4.900 19.100 7 17M17 7l2.100-2.100"/></svg><span class="badge alert" data-pending hidden>0</span></span><span data-i18n="navSettings">Settings</span></button>
+</nav>
+
+<a class="float-wa" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.1c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ☰ Menu: language + admin -->
+<aside class="drawer" id="menu" aria-label="Menu">
+  <div class="panel-head"><h2 data-i18n="menuTitle">Settings</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="panel-body">
+    <p class="menu-label" data-i18n="language">Language</p>
+    <div class="seg">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+
+    <p class="menu-label" data-i18n="adminArea">Store management</p>
+    <button type="button" class="menu-item" id="adminBtn">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span data-i18n="adminTitle">Admin Panel</span>
+      <span class="pill alert" data-pending hidden>0</span>
+    </button>
+
+    <p class="menu-label" style="margin-top:20px" data-i18n="quickLinks">Pages</p>
+    <div class="menu-links">
+      <a href="#home" data-nav="home" data-i18n="navHome"></a>
+      <a href="#products" data-nav="products" data-i18n="navProducts"></a>
+      <a href="#contact" data-nav="contact" data-i18n="navContact"></a>
+      <a href="#cart" data-nav="cart" data-i18n="navCart"></a>
+    </div>
+    <a class="menu-item" data-wa target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="chatWa"></span>
+    </a>
+  </div>
+</aside>
+
+<!-- Admin panel -->
+<div class="modal" id="admin" role="dialog" aria-label="Admin panel">
+  <div class="panel-head"><h2 data-i18n="adminTitle">Admin Panel</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="panel-body">
+    <form id="loginForm">
+      <div id="pinBox">
+        <label><span data-i18n="adminPin"></span><input type="password" id="pin" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <div id="cloudLogin" hidden>
+        <label><span data-i18n="adminEmail"></span><input type="email" id="email" autocomplete="username"></label>
+        <label><span data-i18n="adminPass"></span><input type="password" id="password" autocomplete="current-password"></label>
+      </div>
+      <p class="error" id="loginError" hidden></p>
+      <button class="btn btn-solid btn-block" id="loginBtn" data-i18n="unlock">Unlock</button>
+    </form>
+
+    <div id="dash" hidden>
+      <div class="note"><span id="syncNote"></span><button type="button" class="btn btn-line btn-sm" id="logoutBtn" data-i18n="logout"></button></div>
+      <div class="tabs">
+        <button class="tab active" data-pane="paneProducts" data-i18n="tabProducts"></button>
+        <button class="tab" data-pane="paneOrders"><span data-i18n="tabOrders"></span> (<span id="ordersCount">0</span>)</button>
+        <button class="tab" data-pane="paneSettings" data-i18n="tabSettings"></button>
+      </div>
+
+      <div id="paneProducts" class="pane">
+        <form id="productForm">
+          <input type="hidden" name="id">
+          <input type="hidden" name="image">
+          <label><span data-i18n="pName"></span><input name="name" dir="auto" maxlength="120" required></label>
+          <div class="row2">
+            <label><span data-i18n="pCat"></span><select name="category"><option value="women">Women / نسائي</option><option value="men">Men / رجالي</option></select></label>
+            <label><span data-i18n="pPrice"></span><input name="price" type="number" min="0.01" step="0.01" required></label>
+            <label><span data-i18n="pSize"></span><input name="size" dir="auto" placeholder="100ml" required></label>
+            <label><span data-i18n="pRating"></span><input name="rating" type="number" min="0" max="5" step="0.1" value="0"></label>
+          </div>
+          <div class="img-field">
+            <span class="lbl" data-i18n="pImg"></span>
+            <div class="img-row">
+              <img id="imgPreview" alt="">
+              <div class="img-actions">
+                <input type="file" id="imgFile" accept="image/*" hidden>
+                <button type="button" class="btn btn-solid btn-sm" id="imgPick" data-i18n="pUpload"></button>
+                <span class="or" data-i18n="or"></span>
+                <input type="url" id="imgUrl" data-i18n-ph="pUrlPh" inputmode="url">
+                <button type="button" class="link" id="imgClear" hidden data-i18n="pRemoveImg"></button>
+              </div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="best"> <span data-i18n="pBest"></span></label>
+          <button class="btn btn-solid btn-sm" id="saveProduct"></button>
+          <button type="button" class="btn btn-line btn-sm" id="cancelEdit" hidden data-i18n="cancelEdit"></button>
+        </form>
+        <div id="adminProducts" style="margin-top:20px"></div>
+      </div>
+
+      <div id="paneOrders" class="pane" hidden><div id="orders"></div></div>
+
+      <div id="paneSettings" class="pane" hidden>
+        <form id="settingsForm">
+          <label><span data-i18n="sWa"></span><input name="whatsapp" inputmode="numeric" required></label>
+          <div class="row2">
+            <label><span data-i18n="sFee"></span><input name="deliveryFee" type="number" min="0" step="0.01" required></label>
+            <label><span data-i18n="sFree"></span><input name="freeFrom" type="number" min="0" step="0.01" required></label>
+          </div>
+          <button class="btn btn-solid btn-sm" data-i18n="saveSettings"></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+'use strict';
+
+/* =================================================================
+   1) CONFIGURATION
+================================================================= */
+const CONFIG = {
+  // Admin account (create it in Firebase > Authentication > Users). Never put the password in this file.
+  ADMIN_EMAIL: 'MaisonDeBelle@gmail.com',
+  // Only used when Firebase is NOT configured (local test mode)
+  LOCAL_PIN: '1234',
+
+  SETTINGS: { whatsapp: '96170721735', deliveryFee: 4, freeFrom: 50 },
+
+  // Paste from Firebase Console > Project settings > General > Your apps > Web app
+  FIREBASE: {
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: ''
+  },
+
+  // Uploaded images are compressed and saved inside the product document (max ~500 KB)
+  MAX_IMAGE_CHARS: 700000
+};
+
+/* =================================================================
+   2) TRANSLATIONS (EN / AR)
+================================================================= */
+const I18N = {
+  en: {
+    navHome: 'Home', navProducts: 'Products', navContact: 'Contact Us', navCart: 'Cart', navSettings: 'Settings',
+    menuTitle: 'Settings', language: 'Language', adminArea: 'Store management', quickLinks: 'Pages',
+    chatWa: 'Chat with us on WhatsApp',
+    subBrand: 'Luxury Skincare & Body Care', tagline: 'The Art of Self-Care',
+    heroTitle: 'THE ART OF<br>SELF-CARE',
+    heroDesc: 'Refined skincare and body rituals for him and for her, chosen to turn everyday routines into quiet moments of luxury.',
+    shopMen: 'Shop Men', shopWomen: 'Shop Women',
+    mqEye: 'The Collection', mqTitle: 'Discover Our Products', viewAll: 'View all products',
+    collEye: 'Curated Collections', collTitle: 'Rituals for Everyone',
+    forHim: 'For Him', forHimDesc: 'Skincare, grooming and body care with warm, understated character.', discoverMen: 'DISCOVER MEN →',
+    forHer: 'For Her', forHerDesc: 'Luminous skincare and silky body rituals for every day.', discoverWomen: 'DISCOVER WOMEN →',
+    bestEye: 'Most Loved', bestTitle: 'Best Sellers',
+    storyEye: 'Our Story', storyTitle: 'A Maison of Quiet Luxury',
+    storyP1: 'Maison de Marie Belle was imagined around a simple idea: caring for yourself is an art, and it belongs to everyone.',
+    storyP2: 'We bring together skincare and body care for men and women, presented with the elegance of a Parisian boutique and the warmth of a personal service.',
+    pil1T: 'Cash on Delivery', pil1D: 'No online payment needed. Pay when your order reaches your door.',
+    pil2T: 'Easy Ordering', pil2D: 'Submit your order directly through the store or send it via WhatsApp.',
+    pil3T: 'Care Tips', pil3D: 'Patch test new products, use SPF by day, and store bottles away from heat and direct sun.',
+    ctaTitle: 'Questions before you order?', ctaDesc: 'Message us on WhatsApp — we reply personally.',
+    boutiqueEye: 'The Boutique', ourProducts: 'Our Products',
+    searchPh: 'Search products (serum, men, women…)',
+    tabAll: 'All', tabWomen: 'Women', tabMen: 'Men', tabBest: 'Best Sellers',
+    noMatch: 'No products match your search.',
+    contactEye: 'We are here for you', contactTitle: 'Contact Us',
+    cWaT: 'WhatsApp', cWaD: 'The fastest way to reach us for orders and questions.',
+    cPhoneT: 'Phone', cPhoneD: 'Call or message us directly.',
+    cDelT: 'Delivery',
+    cDelD: (fee, free) => `Delivery fee: ${fee}.` + (free ? ` Free delivery on orders from ${free}.` : '') + ' Cash on delivery.',
+    cPolT: 'Policies', polDel: 'The delivery fee is shown in your cart before ordering.', polCare: 'Stop using a product if irritation occurs.',
+    msgTitle: 'Send us a message', msgName: 'Your name', msgText: 'Your message', msgSend: 'Send via WhatsApp',
+    waHello: 'Hello Maison de Marie Belle, I have a question.',
+    msgIntro: name => `Hello Maison de Marie Belle${name ? `, this is ${name}` : ''}.`,
+    rights: 'All rights reserved.',
+    yourBag: 'Your Bag', emptyBag: 'Your bag is empty.', continueShopping: 'Continue shopping',
+    subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', total: 'Total',
+    freeLeft: a => `Add ${a} more for free delivery`, freeOk: 'You unlocked free delivery ✓',
+    checkoutTitle: 'Delivery details',
+    fName: 'Full Name *', fPhone: 'Phone Number *', fCity: 'City / Area *', fAddress: 'Address *', fNotes: 'Notes',
+    orderInApp: 'Submit Order in Store (COD)', orderViaWa: 'Order via WhatsApp (COD)',
+    addToCart: 'Add to Cart', added: 'Added ✓', remove: 'Remove',
+    adminTitle: 'Admin Panel', adminPin: 'Admin PIN (local mode)', adminEmail: 'Admin Email', adminPass: 'Password',
+    unlock: 'Sign in', logout: 'Sign out',
+    tabProducts: 'Products', tabOrders: 'Orders', tabSettings: 'Settings',
+    pName: 'Product Name', pCat: 'Category', pPrice: 'Price ($)', pSize: 'Size / Volume', pRating: 'Rating (0 hides it)',
+    pImg: 'Product image', pUpload: 'Upload from device', or: '— or —', pUrlPh: 'Paste an image link (https://…)', pRemoveImg: 'Remove image',
+    pBest: 'Best Seller', addProduct: 'Add product', saveChanges: 'Save changes', cancelEdit: 'Cancel edit',
+    edit: 'Edit', del: 'Delete', confirmDel: 'Delete this product?', confirmDelOrder: 'Delete this order?',
+    noProducts: 'No products yet.', noOrders: 'No orders yet.',
+    sWa: 'WhatsApp number (country code, digits only)', sFee: 'Delivery fee ($)', sFree: 'Free delivery from ($, 0 = never)',
+    saveSettings: 'Save settings', saved: 'Saved', settingsSaved: 'Settings saved', deleted: 'Deleted',
+    errFields: 'Please fill in your name, a valid phone number, city and address.',
+    errProduct: 'Please fill in the name, size and a valid price.',
+    errLogin: 'Sign-in failed. Check your email and password.',
+    errNotAdmin: 'This account is not the store admin.',
+    errImage: 'Could not read this image. Try another one.',
+    imgTooBig: 'Image is too large even after compression. Try a smaller one.',
+    imgProcessing: 'Processing image…', imgReady: 'Image ready ✓',
+    saveFailed: 'Save failed — check your admin login and Firestore rules.',
+    localFull: 'Browser storage is full — remove some images or connect Firebase.',
+    waInvalid: 'WhatsApp number is invalid',
+    orderFailed: 'Could not send your order. Check your connection or order via WhatsApp.',
+    orderPlaced: ref => `Order ${ref} received! Cash on delivery — we will contact you shortly.`,
+    waSentToast: 'Order saved. Tap Send in WhatsApp to complete it.',
+    newOrderAlert: ref => `New order received: ${ref}`,
+    syncOn: 'Cloud sync is ON — products, settings and orders are saved in Firebase.',
+    syncOff: 'Local mode — add your Firebase config in the code to enable cloud sync.',
+    stPending: 'Pending', stConfirmed: 'Confirmed', stDelivered: 'Delivered', stCancelled: 'Cancelled'
+  },
+  ar: {
+    navHome: 'الرئيسية', navProducts: 'المنتجات', navContact: 'تواصل معنا', navCart: 'السلة', navSettings: 'الإعدادات',
+    menuTitle: 'الإعدادات', language: 'اللغة', adminArea: 'إدارة المتجر', quickLinks: 'الصفحات',
+    chatWa: 'تواصل معنا عبر واتساب',
+    subBrand: 'عناية فاخرة بالبشرة والجسم', tagline: 'فن العناية بالذات',
+    heroTitle: 'فن العناية<br>بالذات',
+    heroDesc: 'منتجات مختارة بعناية للبشرة والجسم للرجال والنساء لتجعل روتينك اليومي لحظة فخامة هادئة.',
+    shopMen: 'تسوق للرجال', shopWomen: 'تسوق للنساء',
+    mqEye: 'المجموعة', mqTitle: 'اكتشف منتجاتنا', viewAll: 'عرض كل المنتجات',
+    collEye: 'مجموعات مختارة', collTitle: 'عناية للجميع',
+    forHim: 'للرجال', forHimDesc: 'عناية بالبشرة والجسم ولمسات راقية بهدوء وفخامة.', discoverMen: 'اكتشف قسم الرجال ←',
+    forHer: 'للنساء', forHerDesc: 'إشراقة للبشرة وطقوس عناية ناعمة لكل يوم.', discoverWomen: 'اكتشف قسم النساء ←',
+    bestEye: 'الأكثر طلباً', bestTitle: 'الأكثر مبيعاً',
+    storyEye: 'قصتنا', storyTitle: 'دار فخامة هادئة',
+    storyP1: 'وُلدت Maison de Marie Belle من فكرة بسيطة: العناية بالنفس فن يستحقه الجميع.',
+    storyP2: 'نجمع بين منتجات العناية بالبشرة والجسم للرجال والنساء بلمسة بوتيك راقية واهتمام شخصي بكل طلب.',
+    pil1T: 'الدفع عند الاستلام', pil1D: 'لا حاجة لدفع إلكتروني مسبق؛ ادفع عند استلام طلبك.',
+    pil2T: 'طلب سهل وسريع', pil2D: 'أرسل طلبك مباشرة عبر المتجر أو عبر واتساب بكل سهولة.',
+    pil3T: 'نصائح الاستخدام', pil3D: 'جرّب المنتج على جزء صغير أولاً، ضع واقي الشمس صباحاً، واحفظ العبوات بعيداً عن الحرارة والشمس.',
+    ctaTitle: 'عندك سؤال قبل الطلب؟', ctaDesc: 'راسلنا على واتساب ونرد عليك شخصياً.',
+    boutiqueEye: 'المتجر', ourProducts: 'منتجاتنا',
+    searchPh: 'ابحث عن منتج (سيروم، رجالي، نسائي…)',
+    tabAll: 'الكل', tabWomen: 'نسائي', tabMen: 'رجالي', tabBest: 'الأكثر مبيعاً',
+    noMatch: 'لا توجد منتجات مطابقة لبحثك.',
+    contactEye: 'نحن هنا من أجلك', contactTitle: 'تواصل معنا',
+    cWaT: 'واتساب', cWaD: 'أسرع طريقة للتواصل معنا للطلبات والاستفسارات.',
+    cPhoneT: 'الهاتف', cPhoneD: 'اتصل بنا أو راسلنا مباشرة.',
+    cDelT: 'التوصيل',
+    cDelD: (fee, free) => `رسوم التوصيل: ${fee}.` + (free ? ` توصيل مجاني للطلبات من ${free}.` : '') + ' الدفع عند الاستلام.',
+    cPolT: 'السياسات', polDel: 'رسوم التوصيل تظهر بوضوح في السلة قبل إتمام الطلب.', polCare: 'يُوقف الاستخدام فوراً في حال حدوث أي تحسس.',
+    msgTitle: 'أرسل لنا رسالة', msgName: 'اسمك', msgText: 'رسالتك', msgSend: 'إرسال عبر واتساب',
+    waHello: 'مرحباً Maison de Marie Belle، لدي استفسار.',
+    msgIntro: name => `مرحباً Maison de Marie Belle${name ? `، معك ${name}` : ''}.`,
+    rights: 'جميع الحقوق محفوظة.',
+    yourBag: 'حقيبة التسوق', emptyBag: 'حقيبة التسوق فارغة حالياً.', continueShopping: 'متابعة التسوق',
+    subtotal: 'المجموع الفرعي', delivery: 'التوصيل', free: 'مجاني', total: 'المجموع الكلي',
+    freeLeft: a => `أضف ${a} للحصول على توصيل مجاني`, freeOk: 'حصلت على توصيل مجاني ✓',
+    checkoutTitle: 'معلومات التوصيل',
+    fName: 'الاسم الكامل *', fPhone: 'رقم الهاتف *', fCity: 'المدينة / المنطقة *', fAddress: 'العنوان بالتفصيل *', fNotes: 'ملاحظات إضافية',
+    orderInApp: 'إرسال الطلب عبر المتجر (دفع عند الاستلام)', orderViaWa: 'إرسال الطلب عبر واتساب (دفع عند الاستلام)',
+    addToCart: 'أضف إلى السلة', added: 'تمت الإضافة ✓', remove: 'إزالة',
+    adminTitle: 'لوحة الإدارة', adminPin: 'رمز الدخول (الوضع المحلي)', adminEmail: 'بريد الأدمن', adminPass: 'كلمة المرور',
+    unlock: 'دخول', logout: 'تسجيل الخروج',
+    tabProducts: 'المنتجات', tabOrders: 'الطلبات', tabSettings: 'الإعدادات',
+    pName: 'اسم المنتج', pCat: 'الفئة', pPrice: 'السعر ($)', pSize: 'الحجم / الكمية', pRating: 'التقييم (0 لإخفائه)',
+    pImg: 'صورة المنتج', pUpload: 'رفع صورة من الجهاز', or: '— أو —', pUrlPh: 'الصق رابط صورة (https://…)', pRemoveImg: 'إزالة الصورة',
+    pBest: 'الأكثر مبيعاً', addProduct: 'إضافة منتج', saveChanges: 'حفظ التعديلات', cancelEdit: 'إلغاء التعديل',
+    edit: 'تعديل', del: 'حذف', confirmDel: 'حذف هذا المنتج؟', confirmDelOrder: 'حذف هذا الطلب؟',
+    noProducts: 'لا توجد منتجات.', noOrders: 'لا توجد طلبات بعد.',
+    sWa: 'رقم واتساب (مع رمز البلد، أرقام فقط)', sFee: 'رسوم التوصيل ($)', sFree: 'توصيل مجاني ابتداءً من ($، 0 = لا يوجد)',
+    saveSettings: 'حفظ الإعدادات', saved: 'تم الحفظ بنجاح', settingsSaved: 'تم حفظ الإعدادات', deleted: 'تم الحذف',
+    errFields: 'يرجى تعبئة الاسم، رقم هاتف صحيح، المدينة، والعنوان.',
+    errProduct: 'يرجى تعبئة الاسم والحجم وسعر صحيح.',
+    errLogin: 'فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.',
+    errNotAdmin: 'هذا الحساب ليس حساب إدارة المتجر.',
+    errImage: 'تعذّر قراءة الصورة. جرّب صورة أخرى.',
+    imgTooBig: 'الصورة كبيرة جداً حتى بعد الضغط. جرّب صورة أصغر.',
+    imgProcessing: 'جاري تجهيز الصورة…', imgReady: 'الصورة جاهزة ✓',
+    saveFailed: 'فشل الحفظ — تأكد من تسجيل دخول الأدمن وقواعد Firestore.',
+    localFull: 'مساحة المتصفح ممتلئة — احذف بعض الصور أو فعّل Firebase.',
+    waInvalid: 'رقم واتساب غير صحيح',
+    orderFailed: 'تعذّر إرسال الطلب. تأكد من الاتصال أو اطلب عبر واتساب.',
+    orderPlaced: ref => `تم استلام طلبك رقم ${ref}! الدفع عند الاستلام وسيتم التواصل معك قريباً.`,
+    waSentToast: 'تم حفظ الطلب. اضغط إرسال داخل واتساب لإتمامه.',
+    newOrderAlert: ref => `وصل طلب جديد برقم: ${ref}`,
+    syncOn: 'المزامنة السحابية مفعّلة — المنتجات والإعدادات والطلبات محفوظة في Firebase.',
+    syncOff: 'الوضع المحلي — أضف بيانات Firebase في الكود لتفعيل المزامنة.',
+    stPending: 'قيد الانتظار', stConfirmed: 'مؤكد', stDelivered: 'تم التوصيل', stCancelled: 'ملغى'
+  }
+};
+
+/* =================================================================
+   3) DEFAULT SAMPLE PRODUCTS (shown until you add your own)
+================================================================= */
+const DEFAULT_PRODUCTS = [
+  ['w1','Rose Radiance Face Serum','women',38,'30ml',4.9,true,'dropper'],
+  ['w2','Velvet Silk Body Lotion','women',26,'200ml',4.8,true,'pump'],
+  ['w3','Champagne Glow Body Oil','women',32,'100ml',4.7,false,'bottle'],
+  ['w4','Cashmere Hydrating Cream','women',34,'50ml',4.8,false,'jar'],
+  ['m1','Noble Cedar Face Wash','men',18,'150ml',4.7,false,'tube'],
+  ['m2','Gentleman Beard Oil','men',22,'30ml',4.9,true,'dropper'],
+  ['m3','Bronze Daily Moisturizer','men',29,'100ml',4.8,true,'jar'],
+  ['m4','Amber Wood Body Wash','men',21,'200ml',4.6,false,'pump']
+].map(([id,name,category,price,size,rating,best,shape], i) =>
+  ({ id, name, category, price, size, rating, best, shape, image: '', createdAt: 1000 - i }));
+
+/* =================================================================
+   4) HELPERS, STORAGE, STATE
+================================================================= */
+const $  = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const money = n => '$' + Number(n || 0).toFixed(2);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const store = {
+  get(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem('mmb_' + key)); return v ?? fallback; }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem('mmb_' + key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+};
+
+const state = {
+  lang: store.get('lang', 'en') === 'ar' ? 'ar' : 'en',
+  products: store.get('products', DEFAULT_PRODUCTS),
+  settings: { ...CONFIG.SETTINGS, ...store.get('settings', {}) },
+  cart: store.get('cart', []),
+  orders: [],
+  filter: 'all',
+  query: '',
+  view: 'home'
+};
+
+let unlocked = false;
+let cloudHasProducts = false;
+let ordersUnsub = null;
+let ordersLoaded = false;
+
+function tr(key, ...args) {
+  const v = I18N[state.lang][key] ?? I18N.en[key];
+  if (typeof v === 'function') return v(...args);
+  return v ?? key;
+}
+
+/* =================================================================
+   5) FIREBASE
+================================================================= */
+let db = null, auth = null;
+try {
+  if (CONFIG.FIREBASE.apiKey && window.firebase) {
+    firebase.initializeApp(CONFIG.FIREBASE);
+    db = firebase.firestore();
+    auth = firebase.auth();
+  }
+} catch (e) { console.warn('Firebase disabled:', e); db = auth = null; }
+
+if (!db) state.orders = store.get('orders', []);
+
+const isAdminUser = u => !!u && (u.email || '').toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase();
+
+if (db) {
+  db.collection('products').orderBy('createdAt', 'desc').onSnapshot(snap => {
+    cloudHasProducts = !snap.empty;
+    state.products = snap.empty ? DEFAULT_PRODUCTS : snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    store.set('products', state.products);
+    renderProducts();
+    renderCart();
+    renderAdminProducts();
+  }, e => console.warn(e));
+
+  db.doc('store/settings').onSnapshot(s => {
+    if (!s.exists) return;
+    state.settings = { ...CONFIG.SETTINGS, ...s.data() };
+    store.set('settings', state.settings);
+    renderAll();
+  }, e => console.warn(e));
+
+  auth.onAuthStateChanged(user => setAdmin(isAdminUser(user)));
+}
+
+function attachOrdersListener() {
+  if (!db || ordersUnsub) return;
+  ordersLoaded = false;
+  ordersUnsub = db.collection('orders').orderBy('date', 'desc').limit(200).onSnapshot(snap => {
+    if (ordersLoaded) {
+      snap.docChanges().forEach(ch => { if (ch.type === 'added') toast(tr('newOrderAlert', ch.doc.data().ref || '')); });
+    }
+    ordersLoaded = true;
+    state.orders = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    renderOrders();
+  }, e => console.warn(e));
+}
+function detachOrdersListener() {
+  if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+}
+
+async function seedIfNeeded() {
+  // First cloud save: copy the sample products so editing/deleting them works too
+  if (!db || cloudHasProducts) return;
+  const batch = db.batch();
+  state.products.forEach(p => batch.set(db.collection('products').doc(p.id), p));
+  await batch.commit();
+  cloudHasProducts = true;
+}
+
+/* =================================================================
+   6) PRODUCT IMAGES
+================================================================= */
+function illustration(p) {
+  const men = p.category === 'men';
+  const [bg1, bg2, body, cap] = men ? ['#EDE3D5','#CDB79B','#3B2C20','#C5A073'] : ['#FFF9F2','#EAD6BE','#D9BC98','#926B43'];
+  const ink = men ? '#F0E8DD' : '#2B2118';
+  const shapes = {
+    dropper: `<rect x="172" y="70" width="56" height="60" rx="26" fill="${cap}"/><rect x="164" y="126" width="72" height="34" fill="${cap}"/><rect x="132" y="158" width="136" height="180" rx="24" fill="${body}"/>`,
+    pump:    `<path d="M170 62h66v16h-26v34h-20V78h-20z" fill="${cap}"/><rect x="170" y="108" width="60" height="30" fill="${cap}"/><rect x="134" y="136" width="132" height="204" rx="28" fill="${body}"/>`,
+    bottle:  `<rect x="176" y="62" width="48" height="52" rx="5" fill="${cap}"/><path d="M180 114h40v20q48 16 48 54v138q0 14-14 14H146q-14 0-14-14V188q0-38 48-54z" fill="${body}"/>`,
+    jar:     `<rect x="112" y="164" width="176" height="46" rx="8" fill="${cap}"/><rect x="102" y="208" width="196" height="132" rx="30" fill="${body}"/>`,
+    tube:    `<path d="M130 78h140l-18 226H148z" fill="${body}"/><rect x="152" y="302" width="96" height="40" rx="6" fill="${cap}"/>`
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="420" fill="url(#g)"/><ellipse cx="200" cy="346" rx="130" ry="14" fill="#2B2118" opacity=".13"/>${shapes[p.shape] || shapes.bottle}<text x="200" y="265" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="3" fill="${ink}">MB</text><path d="M170 280h60" stroke="${ink}" opacity=".5"/></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const isImageValue = v => /^(https?:\/\/|data:image\/)/i.test(v || '');
+const imageOf = p => isImageValue(p.image) ? p.image : illustration(p);
+
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG' || !img.dataset.pid) return;
+  const p = state.products.find(x => x.id === img.dataset.pid);
+  if (p && !img.src.startsWith('data:image/svg')) img.src = illustration(p);
+}, true);
+
+function loadImg(src) {
+  return new Promise((resolve, reject) => {
+    const i = new Image();
+    i.onload = () => resolve(i);
+    i.onerror = reject;
+    i.src = src;
+  });
+}
+
+// Resize + compress a photo from the device into a JPEG data URL
+async function compressImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImg(url);
+    let side = 1000, quality = 0.82, out = '';
+    for (let i = 0; i < 7; i++) {
+      const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      out = c.toDataURL('image/jpeg', quality);
+      if (out.length <= CONFIG.MAX_IMAGE_CHARS) return out;
+      side *= 0.8;
+      quality = Math.max(0.5, quality - 0.08);
+    }
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/* =================================================================
+   7) CATALOG RENDERING
+================================================================= */
+function productCard(p) {
+  return `
+    <article class="card">
+      <div class="pic">
+        <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="${esc(p.name)}" loading="lazy">
+        <div class="tags">
+          <span class="tag">${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))}</span>
+          ${p.best ? `<span class="tag best">${esc(tr('tabBest'))}</span>` : ''}
+        </div>
+      </div>
+      <div class="info">
+        <h3 dir="auto">${esc(p.name)}</h3>
+        <p class="muted">${esc(p.size)}</p>
+        ${p.rating > 0 ? `<p class="stars" aria-label="Rated ${Number(p.rating)} out of 5">${'★'.repeat(Math.min(5, Math.round(p.rating)))} <span class="muted">${Number(p.rating).toFixed(1)}</span></p>` : ''}
+        <p class="price">${money(p.price)}</p>
+        <button class="btn btn-line btn-block" data-add="${esc(p.id)}">${esc(tr('addToCart'))}</button>
+      </div>
+    </article>`;
+}
+
+function renderProducts() {
+  const q = state.query.trim().toLowerCase();
+  const menWords = ['men', 'man', 'رجالي', 'رجال', I18N.ar.tabMen];
+  const womenWords = ['women', 'woman', 'نسائي', 'نساء', I18N.ar.tabWomen];
+  const list = state.products.filter(p => {
+    const inTab = state.filter === 'all' || (state.filter === 'best' ? p.best : p.category === state.filter);
+    if (!inTab) return false;
+    if (!q) return true;
+    if (menWords.includes(q)) return p.category === 'men';
+    if (womenWords.includes(q)) return p.category === 'women';
+    return p.name.toLowerCase().includes(q) || String(p.size).toLowerCase().includes(q) ||
+      ((q.startsWith('best') || q.includes('مبيع')) && p.best);
+  });
+  $('#grid').innerHTML = list.map(productCard).join('');
+  $('#empty').hidden = list.length > 0;
+
+  const best = state.products.filter(p => p.best);
+  $('#bestGrid').innerHTML = (best.length ? best : state.products).slice(0, 4).map(productCard).join('');
+
+  renderMarquee();
+  renderHeroArt();
+}
+
+function renderMarquee() {
+  const items = state.products.slice(0, 12);
+  $('#marquee').hidden = !items.length;
+  if (!items.length) return;
+  let base = items;
+  while (base.length < 8) base = base.concat(items);
+  const cell = p => `
+    <button type="button" class="mq-item" data-goto="${esc(p.id)}">
+      <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="" loading="lazy">
+      <span class="mq-name" dir="auto">${esc(p.name)}</span>
+      <span class="mq-price">${money(p.price)}</span>
+    </button>`;
+  const row = base.map(cell).join('');
+  const track = $('#mqTrack');
+  track.innerHTML = row + row;
+  track.style.setProperty('--dur', Math.max(24, base.length * 5) + 's');
+}
+
+function renderHeroArt() {
+  const seen = new Set();
+  const list = [...state.products.filter(p => p.best), ...state.products]
+    .filter(p => !seen.has(p.id) && seen.add(p.id))
+    .slice(0, 3);
+  $('#heroArt').innerHTML = list.map((p, i) =>
+    `<img class="a${i + 1}" src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="">`).join('') +
+    '<span class="spark s1"></span><span class="spark s2"></span>';
+}
+
+function setFilter(f, clearSearch = true) {
+  state.filter = f;
+  if (clearSearch) { state.query = ''; $('#search').value = ''; }
+  $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.filter === f));
+  renderProducts();
+}
+
+/* =================================================================
+   8) CART
+================================================================= */
+const cartLines = () => state.cart
+  .map(c => ({ ...c, p: state.products.find(p => p.id === c.id) }))
+  .filter(c => c.p);
+
+function totals() {
+  const deliveryFee = Number(state.settings.deliveryFee) || 0;
+  const freeFrom = Number(state.settings.freeFrom) || 0;
+  const subtotal = cartLines().reduce((s, c) => s + c.p.price * c.qty, 0);
+  const delivery = !subtotal || (freeFrom > 0 && subtotal >= freeFrom) ? 0 : deliveryFee;
+  return { subtotal, delivery, total: subtotal + delivery };
+}
+
+function changeQty(id, delta) {
+  let row = state.cart.find(c => c.id === id);
+  if (!row) state.cart.push(row = { id, qty: 0 });
+  row.qty = Math.min(99, row.qty + delta);
+  if (row.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+  store.set('cart', state.cart);
+  renderCart();
+}
+
+function renderCart() {
+  const lines = cartLines();
+  const count = lines.reduce((s, c) => s + c.qty, 0);
+  $$('[data-cart-count]').forEach(b => {
+    b.textContent = count;
+    if (b.classList.contains('badge')) b.hidden = count === 0;
+  });
+  const empty = !lines.length;
+  $('#checkout').hidden = empty;
+  $('#totals').hidden = empty;
+  $('#cartEmpty').hidden = !empty;
+  $('#cartGrid').classList.toggle('is-empty', empty);
+
+  $('#lines').innerHTML = lines.map(({ p, qty }) => `
+    <div class="line">
+      <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="">
+      <div>
+        <b dir="auto">${esc(p.name)}</b>
+        <span class="muted">${esc(p.size)} • ${money(p.price)}</span><br>
+        <span class="qty">
+          <button data-qty="-1" data-id="${esc(p.id)}" aria-label="Decrease quantity">−</button>
+          <span>${qty}</span>
+          <button data-qty="1" data-id="${esc(p.id)}" aria-label="Increase quantity">+</button>
+        </span>
+      </div>
+      <div class="right"><p>${money(p.price * qty)}</p><button class="link" data-remove="${esc(p.id)}">${esc(tr('remove'))}</button></div>
+    </div>`).join('');
+
+  const t = totals();
+  const freeFrom = Number(state.settings.freeFrom) || 0;
+  const bar = $('#freeBar');
+  if (empty || !(freeFrom > 0)) bar.hidden = true;
+  else {
+    bar.hidden = false;
+    const left = freeFrom - t.subtotal;
+    const pct = Math.min(100, t.subtotal / freeFrom * 100);
+    bar.innerHTML = `<p>${esc(left > 0 ? tr('freeLeft', money(left)) : tr('freeOk'))}</p><div class="prog-track"><span style="width:${pct}%"></span></div>`;
+  }
+  $('#totals').innerHTML = `
+    <div><span>${esc(tr('subtotal'))}</span><span>${money(t.subtotal)}</span></div>
+    <div><span>${esc(tr('delivery'))}</span><span>${t.delivery ? money(t.delivery) : esc(tr('free'))}</span></div>
+    <div class="grand"><span>${esc(tr('total'))}</span><span>${money(t.total)}</span></div>`;
+}
+
+/* =================================================================
+   9) ORDERS (IN-STORE + WHATSAPP)
+================================================================= */
+const waNumber = () => String(state.settings.whatsapp).replace(/\D/g, '');
+const waLink = text => `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
+
+function orderText(o) {
+  return [
+    'Maison de Marie Belle — New Order',
+    `Ref: ${o.ref} | Channel: ${o.channel || 'Store'} | Status: ${o.status || 'Pending'}`,
+    '',
+    `Name: ${o.name}`,
+    `Phone: ${o.phone}`,
+    `City / Area: ${o.city}`,
+    `Address: ${o.address}`,
+    o.notes ? `Notes: ${o.notes}` : null,
+    '',
+    'Items:',
+    ...(o.items || []).map(i => `• ${i.name} (${i.size}) x${i.qty} @ ${money(i.price)} = ${money(i.price * i.qty)}`),
+    '',
+    `Subtotal: ${money(o.subtotal)}`,
+    `Delivery: ${o.delivery ? money(o.delivery) : 'Free'}`,
+    `TOTAL: ${money(o.total)}`,
+    'Payment: Cash on Delivery'
+  ].filter(l => l !== null).join('\n');
+}
+
+function validateAndBuildOrder(channel) {
+  const form = $('#orderForm'), err = $('#formError');
+  const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+  let bad = null;
+  ['name', 'phone', 'city', 'address'].forEach(k => {
+    const invalid = !data[k] || (k === 'phone' && data[k].replace(/[^0-9٠-٩]/g, '').length < 7);
+    form.elements[k].classList.toggle('invalid', invalid);
+    if (invalid) bad = bad || form.elements[k];
+  });
+  if (bad) {
+    err.textContent = tr('errFields');
+    err.hidden = false;
+    bad.focus();
+    return null;
+  }
+  err.hidden = true;
+  if (!cartLines().length) return null;
+
+  const id = uid();
+  return {
+    id,
+    ref: 'MB-' + id.slice(-6).toUpperCase(),
+    channel,
+    status: 'Pending',
+    date: new Date().toISOString(),
+    name: data.name, phone: data.phone, city: data.city, address: data.address, notes: data.notes || '',
+    items: cartLines().map(({ p, qty }) => ({ name: p.name, size: p.size, price: p.price, qty })),
+    ...totals()
+  };
+}
+
+async function persistOrder(order) {
+  if (db) {
+    await db.collection('orders').doc(order.id).set(order);
+  } else {
+    state.orders = [order, ...state.orders].slice(0, 200);
+    store.set('orders', state.orders);
+    renderOrders();
+  }
+}
+
+$('#submitAppOrder').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  const order = validateAndBuildOrder('Store App');
+  if (!order) return;
+  btn.disabled = true;
+  try {
+    await persistOrder(order);
+  } catch (ex) {
+    console.warn(ex);
+    toast(tr('orderFailed'));
+    btn.disabled = false;
+    return;
+  }
+  btn.disabled = false;
+  state.cart = [];
+  store.set('cart', state.cart);
+  $('#orderForm').reset();
+  renderCart();
+  const box = $('#orderSuccess');
+  box.textContent = tr('orderPlaced', order.ref);
+  box.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+$('#submitWaOrder').addEventListener('click', () => {
+  const order = validateAndBuildOrder('WhatsApp');
+  if (!order) return;
+  persistOrder(order).catch(ex => console.warn(ex));
+  const url = waLink(orderText(order));
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null; else location.href = url;
+  toast(tr('waSentToast'));
+});
+
+/* =================================================================
+   10) CONTACT
+================================================================= */
+function renderContact() {
+  const n = waNumber();
+  $('#phoneLink').href = 'tel:+' + n;
+  $('#phoneText').textContent = '+' + n.replace(/^(\d{3})(\d{2})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+  const free = Number(state.settings.freeFrom) > 0 ? money(state.settings.freeFrom) : '';
+  $('#cDel').textContent = tr('cDelD', money(state.settings.deliveryFee), free);
+  $$('[data-wa]').forEach(a => { a.href = waLink(tr('waHello')); });
+}
+
+$('#msgForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const msg = f.message.value.trim();
+  if (!msg) { f.message.classList.add('invalid'); f.message.focus(); return; }
+  f.message.classList.remove('invalid');
+  const text = tr('msgIntro', f.name.value.trim()) + '\n\n' + msg;
+  const win = window.open(waLink(text), '_blank');
+  if (win) win.opener = null; else location.href = waLink(text);
+  e.target.reset();
+});
+
+/* =================================================================
+   11) ADMIN
+================================================================= */
+function refreshLoginFields() {
+  const cloud = Boolean(auth);
+  $('#pinBox').hidden = cloud;
+  $('#cloudLogin').hidden = !cloud;
+  if (cloud && !$('#email').value) $('#email').value = CONFIG.ADMIN_EMAIL;
+}
+
+function setAdmin(on) {
+  unlocked = on;
+  $('#loginForm').hidden = on;
+  $('#dash').hidden = !on;
+  if (on) {
+    attachOrdersListener();
+    renderAdmin();
+  } else {
+    detachOrdersListener();
+    if (db) state.orders = [];
+    renderOrders();
+  }
+}
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#loginError');
+  const fail = msg => { err.textContent = msg; err.hidden = false; };
+  err.hidden = true;
+
+  if (auth) {
+    const btn = $('#loginBtn');
+    btn.disabled = true;
+    try {
+      const cred = await auth.signInWithEmailAndPassword($('#email').value.trim(), $('#password').value);
+      if (!isAdminUser(cred.user)) { await auth.signOut(); fail(tr('errNotAdmin')); }
+      else $('#password').value = '';
+    } catch {
+      fail(tr('errLogin'));
+    } finally {
+      btn.disabled = false;
+    }
+  } else {
+    if ($('#pin').value !== CONFIG.LOCAL_PIN) return fail(tr('errLogin'));
+    $('#pin').value = '';
+    setAdmin(true);
+  }
+});
+
+$('#logoutBtn').addEventListener('click', () => {
+  if (auth) auth.signOut(); else setAdmin(false);
+});
+
+function renderAdmin() {
+  if (!unlocked) return;
+  $('#syncNote').textContent = db ? tr('syncOn') : tr('syncOff');
+  renderAdminProducts();
+  renderOrders();
+  const f = $('#settingsForm');
+  if (!f.contains(document.activeElement)) {
+    Object.keys(CONFIG.SETTINGS).forEach(k => { f.elements[k].value = state.settings[k]; });
+  }
+}
+
+function renderAdminProducts() {
+  if (!unlocked) return;
+  $('#adminProducts').innerHTML = state.products.map(p => `
+    <div class="admin-item">
+      <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="">
+      <span class="grow" dir="auto"><b>${esc(p.name)}</b><br>${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))} • ${esc(p.size)} • ${money(p.price)}${p.best ? ' • ★' : ''}</span>
+      <span class="acts">
+        <button class="btn btn-line btn-sm" data-edit="${esc(p.id)}">${esc(tr('edit'))}</button>
+        <button class="btn btn-line btn-sm" data-delete="${esc(p.id)}">${esc(tr('del'))}</button>
+      </span>
+    </div>`).join('') || `<p class="empty">${esc(tr('noProducts'))}</p>`;
+}
+
+const STATUSES = ['Pending', 'Confirmed', 'Delivered', 'Cancelled'];
+
+function renderOrders() {
+  const pending = unlocked ? state.orders.filter(o => (o.status || 'Pending') === 'Pending').length : 0;
+  $$('[data-pending]').forEach(b => { b.textContent = pending; b.hidden = pending === 0; });
+  $('#ordersCount').textContent = state.orders.length;
+  if (!unlocked) { $('#orders').innerHTML = ''; return; }
+
+  const locale = state.lang === 'ar' ? 'ar-LB' : 'en-GB';
+  $('#orders').innerHTML = state.orders.map(o => {
+    const st = o.status || 'Pending';
+    const key = esc(o.id || o.ref);
+    return `
+    <div class="order ${st === 'Pending' ? 'is-pending' : ''}" dir="auto">
+      <div class="order-head">
+        <strong>${esc(o.ref || '')} • ${esc(o.channel || 'Store')} • ${esc(new Date(o.date).toLocaleString(locale))}</strong>
+        <span>
+          <select data-order-status="${key}" aria-label="Status">
+            ${STATUSES.map(s => `<option value="${s}" ${st === s ? 'selected' : ''}>${esc(tr('st' + s))}</option>`).join('')}
+          </select>
+          <button class="btn btn-line btn-sm" data-del-order="${key}">${esc(tr('del'))}</button>
+        </span>
+      </div>
+${esc(orderText(o))}
+    </div>`;
+  }).join('') || `<p class="empty">${esc(tr('noOrders'))}</p>`;
+}
+
+$('#orders').addEventListener('change', e => {
+  const sel = e.target.closest('[data-order-status]');
+  if (!sel) return;
+  const id = sel.dataset.orderStatus, status = sel.value;
+  if (db) {
+    db.collection('orders').doc(id).update({ status }).catch(ex => { console.warn(ex); toast(tr('saveFailed')); });
+  } else {
+    state.orders = state.orders.map(o => (o.id === id || o.ref === id) ? { ...o, status } : o);
+    store.set('orders', state.orders);
+    renderOrders();
+  }
+  toast(tr('st' + status));
+});
+
+$('#orders').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-del-order]');
+  if (!btn || !confirm(tr('confirmDelOrder'))) return;
+  const id = btn.dataset.delOrder;
+  if (db) {
+    try { await db.collection('orders').doc(id).delete(); } catch (ex) { console.warn(ex); toast(tr('saveFailed')); }
+  } else {
+    state.orders = state.orders.filter(o => o.id !== id && o.ref !== id);
+    store.set('orders', state.orders);
+    renderOrders();
+  }
+});
+
+/* ---------- Product form + images ---------- */
+function setImage(val) {
+  const f = $('#productForm');
+  f.elements.image.value = val || '';
+  $('#imgPreview').src = val || illustration({ category: f.elements.category.value, shape: 'bottle' });
+  $('#imgUrl').value = /^https?:\/\//i.test(val || '') ? val : '';
+  $('#imgClear').hidden = !val;
+}
+
+$('#imgPick').addEventListener('click', () => $('#imgFile').click());
+
+$('#imgFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  toast(tr('imgProcessing'));
+  let data;
+  try { data = await compressImage(file); } catch { return toast(tr('errImage')); }
+  if (!data) return toast(tr('imgTooBig'));
+  setImage(data);
+  toast(tr('imgReady'));
+});
+
+$('#imgUrl').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  const f = $('#productForm');
+  if (/^https?:\/\/\S+$/i.test(v)) {
+    f.elements.image.value = v;
+    $('#imgPreview').src = v;
+    $('#imgClear').hidden = false;
+  } else if (!v && /^https?:/i.test(f.elements.image.value)) {
+    setImage('');
+  }
+});
+
+$('#imgPreview').addEventListener('error', e => {
+  if (!e.target.src.startsWith('data:image/svg')) {
+    e.target.src = illustration({ category: $('#productForm').elements.category.value, shape: 'bottle' });
+  }
+});
+
+$('#imgClear').addEventListener('click', () => setImage(''));
+
+$('#productForm').elements.category.addEventListener('change', () => {
+  if (!$('#productForm').elements.image.value) setImage('');
+});
+
+function resetProductForm() {
+  const f = $('#productForm');
+  f.reset();
+  f.elements.id.value = '';
+  setImage('');
+  $('#saveProduct').textContent = tr('addProduct');
+  $('#cancelEdit').hidden = true;
+}
+$('#cancelEdit').addEventListener('click', resetProductForm);
+
+$('#productForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const el = e.target.elements;
+  const old = state.products.find(p => p.id === el.id.value);
+  const product = {
+    id: old ? old.id : uid(),
+    name: el.name.value.trim(),
+    category: el.category.value,
+    price: Number(el.price.value),
+    size: el.size.value.trim(),
+    rating: Math.min(5, Math.max(0, Number(el.rating.value) || 0)),
+    image: el.image.value.trim(),
+    best: el.best.checked,
+    shape: old?.shape || 'bottle',
+    createdAt: old?.createdAt || Date.now()
+  };
+  if (!product.name || !product.size || !(product.price > 0)) return toast(tr('errProduct'));
+  if (product.image.length > CONFIG.MAX_IMAGE_CHARS) return toast(tr('imgTooBig'));
+
+  const btn = $('#saveProduct');
+  btn.disabled = true;
+  try {
+    if (db) {
+      await seedIfNeeded();
+      await db.collection('products').doc(product.id).set(product);
+    } else {
+      const next = old ? state.products.map(p => p.id === old.id ? product : p) : [product, ...state.products];
+      if (!store.set('products', next)) return toast(tr('localFull'));
+      state.products = next;
+      renderAll();
+    }
+    resetProductForm();
+    toast(tr('saved'));
+  } catch (ex) {
+    console.warn(ex);
+    toast(tr('saveFailed'));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#adminProducts').addEventListener('click', async e => {
+  const editBtn = e.target.closest('[data-edit]');
+  const delBtn = e.target.closest('[data-delete]');
+  if (editBtn) {
+    const p = state.products.find(x => x.id === editBtn.dataset.edit);
+    if (!p) return;
+    const el = $('#productForm').elements;
+    ['id', 'name', 'category', 'price', 'size', 'rating'].forEach(k => { el[k].value = p[k] ?? ''; });
+    el.best.checked = !!p.best;
+    setImage(isImageValue(p.image) ? p.image : '');
+    $('#saveProduct').textContent = tr('saveChanges');
+    $('#cancelEdit').hidden = false;
+    $('#productForm').scrollIntoView({ behavior: 'smooth' });
+  }
+  if (delBtn && confirm(tr('confirmDel'))) {
+    const id = delBtn.dataset.delete;
+    try {
+      if (db) {
+        await seedIfNeeded();
+        await db.collection('products').doc(id).delete();
+      } else {
+        state.products = state.products.filter(p => p.id !== id);
+        store.set('products', state.products);
+        renderAll();
+      }
+      resetProductForm();
+      toast(tr('deleted'));
+    } catch (ex) {
+      console.warn(ex);
+      toast(tr('saveFailed'));
+    }
+  }
+});
+
+$('#settingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const el = e.target.elements;
+  const whatsapp = el.whatsapp.value.replace(/\D/g, '').replace(/^00/, '');
+  if (whatsapp.length < 8) return toast(tr('waInvalid'));
+  const next = {
+    whatsapp,
+    deliveryFee: Math.max(0, Number(el.deliveryFee.value) || 0),
+    freeFrom: Math.max(0, Number(el.freeFrom.value) || 0)
+  };
+  document.activeElement.blur();
+  try {
+    if (db) await db.doc('store/settings').set(next);
+    state.settings = { ...CONFIG.SETTINGS, ...next };
+    store.set('settings', state.settings);
+    renderAll();
+    toast(tr('settingsSaved'));
+  } catch (ex) {
+    console.warn(ex);
+    toast(tr('saveFailed'));
+  }
+});
+
+$$('[data-pane]').forEach(btn => btn.addEventListener('click', () => {
+  $$('[data-pane]').forEach(b => b.classList.toggle('active', b === btn));
+  $$('.pane').forEach(p => { p.hidden = p.id !== btn.dataset.pane; });
+}));
+
+/* =================================================================
+   12) UI: router, panels, language, toast, animations
+================================================================= */
+const VIEWS = ['home', 'products', 'contact', 'cart'];
+
+function route() {
+  const v = (location.hash || '#home').slice(1);
+  const view = VIEWS.includes(v) ? v : 'home';
+  state.view = view;
+  $$('.view').forEach(el => {
+    const on = el.dataset.view === view;
+    el.hidden = !on;
+    if (on) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+  });
+  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === view));
+  if (view !== 'cart') $('#orderSuccess').hidden = true;
+  closePanels();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+function openPanel(id) {
+  closePanels();
+  $('#' + id).classList.add('open');
+  $('#overlay').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closePanels() {
+  $$('.drawer, .modal, .overlay').forEach(el => el.classList.remove('open'));
+  document.body.classList.remove('locked');
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+}
+
+function applyLang() {
+  const isAr = state.lang === 'ar';
+  document.documentElement.lang = isAr ? 'ar' : 'en';
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el => {
+    const val = tr(el.dataset.i18n);
+    if (typeof val !== 'string') return;
+    if (val.includes('<br>')) el.innerHTML = val; else el.textContent = val;
+  });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+  $$('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
+  $('#saveProduct').textContent = tr($('#productForm').elements.id.value ? 'saveChanges' : 'addProduct');
+  renderAll();
+}
+
+$('#adminBtn').addEventListener('click', () => {
+  refreshLoginFields();
+  openPanel('admin');
+});
+$('#overlay').addEventListener('click', closePanels);
+$$('[data-close]').forEach(b => b.addEventListener('click', closePanels));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
+
+$('#search').addEventListener('input', e => {
+  if (state.filter !== 'all') setFilter('all', false);
+  state.query = e.target.value;
+  renderProducts();
+});
+$('#search').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
+function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-menu]')) { openPanel('menu'); return; }
+
+  const langBtn = e.target.closest('[data-lang]');
+  if (langBtn && langBtn.dataset.lang !== state.lang) {
+    state.lang = langBtn.dataset.lang;
+    store.set('lang', state.lang);
+    applyLang();
+  }
+
+  const filter = e.target.closest('[data-filter]');
+  if (filter) setFilter(filter.dataset.filter);
+
+  const go = e.target.closest('[data-goto]');
+  if (go) {
+    const p = state.products.find(x => x.id === go.dataset.goto);
+    if (p) {
+      setFilter('all');
+      state.query = p.name;
+      $('#search').value = p.name;
+      renderProducts();
+      location.hash = '#products';
+    }
+  }
+
+  const add = e.target.closest('[data-add]');
+  if (add) {
+    changeQty(add.dataset.add, 1);
+    add.textContent = tr('added');
+    add.classList.add('added');
+    setTimeout(() => { add.textContent = tr('addToCart'); add.classList.remove('added'); }, 1300);
+    $$('[data-cart-count]').forEach(bump);
+  }
+
+  const qty = e.target.closest('[data-qty]');
+  if (qty) changeQty(qty.dataset.id, Number(qty.dataset.qty));
+
+  const remove = e.target.closest('[data-remove]');
+  if (remove) changeQty(remove.dataset.remove, -999);
+});
+
+/* Scroll reveal animations */
+const io = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12 })
+  : null;
+function observeReveals() {
+  $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+}
+
+/* =================================================================
+   13) START
+================================================================= */
+function renderAll() {
+  renderProducts();
+  renderCart();
+  renderContact();
+  renderAdmin();
+  renderOrders();
+}
+$('#year').textContent = new Date().getFullYear();
+setImage('');
+applyLang();
+route();
+observeReveals();
+</script>
+</body>
+</html>
