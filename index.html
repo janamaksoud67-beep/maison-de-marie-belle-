@@ -6,8 +6,10 @@
 <title>Maison de Marie Belle — Luxury Skincare &amp; Body Care</title>
 <meta name="description" content="Maison de Marie Belle: luxury skincare and body care for men and women. Cash on delivery, order via store or WhatsApp.">
 <meta name="theme-color" content="#F9F6F0">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
 
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="icon" type="image/jpeg" href="./images/Gemini_Generated_Image_znevrznevrznevrz.png">
 <link rel="apple-touch-icon" href="favicon.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -744,6 +746,13 @@ const I18N = {
     errLogin: 'Sign-in failed. Check your email and password.',
     errNotAdmin: 'This account is not the store admin.',
     notConnected: 'The store is not connected to Firebase yet. Add the firebaseConfig in the code first.',
+    authWrong: 'Wrong email or password, or this user does not exist in Firebase Authentication > Users.',
+    authDisabled: 'Email/Password sign-in is not enabled. Enable it in Firebase Authentication > Sign-in method.',
+    authMany: 'Too many attempts. Wait a few minutes and try again.',
+    authNet: 'Network error. Check your internet connection.',
+    authEmail: 'The email address is not valid.',
+    authUserOff: 'This admin account is disabled in Firebase.',
+    authDomain: 'This website domain is not allowed. Add it in Authentication > Settings > Authorized domains.',
     errImage: 'Could not read this image. Try another one.',
     imgTooBig: 'Image is too large even after compression. Try a smaller one.',
     imgProcessing: 'Processing image…', imgReady: 'Image ready ✓',
@@ -814,6 +823,13 @@ const I18N = {
     errLogin: 'فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.',
     errNotAdmin: 'هذا الحساب ليس حساب إدارة المتجر.',
     notConnected: 'المتجر غير متصل بـ Firebase بعد. أضف firebaseConfig داخل الكود أولاً.',
+    authWrong: 'البريد أو كلمة السر غلط، أو الحساب غير موجود في Firebase Authentication > Users.',
+    authDisabled: 'تسجيل الدخول بالبريد وكلمة السر غير مفعّل. فعّله من Authentication > Sign-in method.',
+    authMany: 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مجدداً.',
+    authNet: 'مشكلة في الاتصال بالإنترنت.',
+    authEmail: 'صيغة البريد الإلكتروني غير صحيحة.',
+    authUserOff: 'حساب الأدمن معطّل في Firebase.',
+    authDomain: 'نطاق الموقع غير مسموح. أضفه من Authentication > Settings > Authorized domains.',
     errImage: 'تعذّر قراءة الصورة. جرّب صورة أخرى.',
     imgTooBig: 'الصورة كبيرة جداً حتى بعد الضغط. جرّب صورة أصغر.',
     imgProcessing: 'جاري تجهيز الصورة…', imgReady: 'الصورة جاهزة ✓',
@@ -1322,8 +1338,17 @@ $('#loginForm').addEventListener('submit', async e => {
       const cred = await auth.signInWithEmailAndPassword($('#email').value.trim(), $('#password').value);
       if (!isAdminUser(cred.user)) { await auth.signOut(); fail(tr('errNotAdmin')); }
       else $('#password').value = '';
-    } catch {
-      fail(tr('errLogin'));
+    } catch (ex) {
+      console.warn(ex);
+      const code = (ex && ex.code) || 'unknown';
+      const map = {
+        'auth/invalid-credential': 'authWrong', 'auth/wrong-password': 'authWrong',
+        'auth/user-not-found': 'authWrong', 'auth/invalid-login-credentials': 'authWrong',
+        'auth/operation-not-allowed': 'authDisabled', 'auth/too-many-requests': 'authMany',
+        'auth/network-request-failed': 'authNet', 'auth/invalid-email': 'authEmail',
+        'auth/user-disabled': 'authUserOff', 'auth/unauthorized-domain': 'authDomain'
+      };
+      fail((map[code] ? tr(map[code]) : tr('errLogin')) + '  [' + code + ']');
     } finally {
       btn.disabled = false;
     }
