@@ -589,10 +589,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
   <div class="panel-head"><h2 data-i18n="adminTitle">Admin Panel</h2><button class="icon" data-close aria-label="Close">✕</button></div>
   <div class="panel-body">
     <form id="loginForm">
-      <div id="pinBox">
-        <label><span data-i18n="adminPin"></span><input type="password" id="pin" inputmode="numeric" autocomplete="off"></label>
-      </div>
-      <div id="cloudLogin" hidden>
+      <div id="cloudLogin">
         <label><span data-i18n="adminEmail"></span><input type="email" id="email" autocomplete="username"></label>
         <label><span data-i18n="adminPass"></span><input type="password" id="password" autocomplete="current-password"></label>
       </div>
@@ -670,19 +667,17 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 const CONFIG = {
   // Admin account (create it in Firebase > Authentication > Users). Never put the password in this file.
   ADMIN_EMAIL: 'MaisonDeBelle@gmail.com',
-  // Only used when Firebase is NOT configured (local test mode)
-  LOCAL_PIN: '1234',
-
   SETTINGS: { whatsapp: '96170721735', deliveryFee: 4, freeFrom: 50 },
 
   // Paste from Firebase Console > Project settings > General > Your apps > Web app
   FIREBASE: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyA6ehqqjfFxg8o_jQmYfsXi12akns48yx8',
+    authDomain: 'cerebonix.firebaseapp.com',
+    projectId: 'cerebonix',
+    storageBucket: 'cerebonix.firebasestorage.app',
+    messagingSenderId: '359951359017',
+    appId: '1:359951359017:web:5ad7ff4351f4b8db5c5038',
+    measurementId: 'G-1PH75P5HX0'
   },
 
   // Uploaded images are compressed and saved inside the product document (max ~500 KB)
@@ -748,6 +743,7 @@ const I18N = {
     errProduct: 'Please fill in the name, size and a valid price.',
     errLogin: 'Sign-in failed. Check your email and password.',
     errNotAdmin: 'This account is not the store admin.',
+    notConnected: 'The store is not connected to Firebase yet. Add the firebaseConfig in the code first.',
     errImage: 'Could not read this image. Try another one.',
     imgTooBig: 'Image is too large even after compression. Try a smaller one.',
     imgProcessing: 'Processing image…', imgReady: 'Image ready ✓',
@@ -817,6 +813,7 @@ const I18N = {
     errProduct: 'يرجى تعبئة الاسم والحجم وسعر صحيح.',
     errLogin: 'فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.',
     errNotAdmin: 'هذا الحساب ليس حساب إدارة المتجر.',
+    notConnected: 'المتجر غير متصل بـ Firebase بعد. أضف firebaseConfig داخل الكود أولاً.',
     errImage: 'تعذّر قراءة الصورة. جرّب صورة أخرى.',
     imgTooBig: 'الصورة كبيرة جداً حتى بعد الضغط. جرّب صورة أصغر.',
     imgProcessing: 'جاري تجهيز الصورة…', imgReady: 'الصورة جاهزة ✓',
@@ -1293,10 +1290,9 @@ $('#msgForm').addEventListener('submit', e => {
    11) ADMIN
 ================================================================= */
 function refreshLoginFields() {
-  const cloud = Boolean(auth);
-  $('#pinBox').hidden = cloud;
-  $('#cloudLogin').hidden = !cloud;
-  if (cloud && !$('#email').value) $('#email').value = CONFIG.ADMIN_EMAIL;
+  if (!$('#email').value) $('#email').value = CONFIG.ADMIN_EMAIL;
+  const err = $('#loginError');
+  if (!auth) { err.textContent = tr('notConnected'); err.hidden = false; }
 }
 
 function setAdmin(on) {
@@ -1332,9 +1328,7 @@ $('#loginForm').addEventListener('submit', async e => {
       btn.disabled = false;
     }
   } else {
-    if ($('#pin').value !== CONFIG.LOCAL_PIN) return fail(tr('errLogin'));
-    $('#pin').value = '';
-    setAdmin(true);
+    fail(tr('notConnected'));
   }
 });
 
