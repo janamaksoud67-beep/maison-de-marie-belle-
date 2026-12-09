@@ -139,10 +139,12 @@ html[dir="rtl"] .hero h1{text-align:right}
 
 /* ========== MARQUEE ========== */
 .mq-section{padding-bottom:60px}
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.mq-track{display:flex;width:max-content;direction:ltr;animation:mq var(--dur,40s) linear infinite;padding:12px 0 18px}
-.marquee:hover .mq-track,.marquee:active .mq-track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+.marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.dragging{cursor:grabbing}
+.marquee.dragging .mq-item{pointer-events:none}
+.mq-track{display:flex;width:max-content;direction:ltr;padding:12px 0 18px}
+.mq-item img{-webkit-user-drag:none;pointer-events:none}
 .mq-item{width:200px;margin-right:18px;background:#fff;border:1px solid var(--line);text-align:start;transition:.3s;flex:none}
 .mq-item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .mq-item img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -317,7 +319,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 .promo-chips .tab:not(.active){background:#fff}
 .mq-price s{opacity:.6;margin-inline-end:6px;font-weight:400}
 .promo-viewport{position:relative}
-.promo-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 18px 40px;scroll-padding-inline:18px;margin-inline:-12px;-webkit-overflow-scrolling:touch}
+.promo-track{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 18px 40px;scroll-padding-inline:18px;margin-inline:-12px;-webkit-overflow-scrolling:touch}
 .promo-track::-webkit-scrollbar{display:none}
 
 /* Offer card: image on top in its own frame, text below (nothing overlays the photo) */
@@ -327,10 +329,10 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
   box-shadow:0 1px 4px rgba(43,33,24,.05),0 10px 22px rgba(43,33,24,.09);text-align:start;
   transition:transform .35s ease,box-shadow .35s ease;animation:rise .5s ease both}
 .promo:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(43,33,24,.06),0 14px 28px rgba(43,33,24,.14)}
-.promo-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand);border-bottom:3px solid var(--pa)}
-.promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.promo-img{position:relative;overflow:hidden;background:var(--sand);border-bottom:3px solid var(--pa);line-height:0}
+.promo-img img{display:block;width:100%;height:auto;min-height:140px;transition:transform .7s ease}
 .promo:hover .promo-img img{transform:scale(1.04)}
-.promo-img.art{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(140deg,var(--cream),var(--sand) 60%,#E4D3BC)}
+.promo-img.art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(140deg,var(--cream),var(--sand) 60%,#E4D3BC)}
 .promo-img.art .art-mark{font-family:'Cinzel',Georgia,serif;font-size:clamp(3.4rem,9vw,5.6rem);line-height:1;color:var(--gold);opacity:.55}
 .promo-text{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 20px 22px;flex:1}
 .promo-badge{display:inline-block;max-width:100%;font-family:'Cinzel','Cairo',Georgia,serif;font-size:.7rem;letter-spacing:.16em;padding:5px 12px;border-radius:30px;background:var(--pa);color:var(--pa-ink);line-height:1.5}
@@ -485,7 +487,6 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
   .promo-viewport{margin-inline:-4vw}
   .promo{flex-basis:78vw;max-width:340px}
   .promo-track{gap:14px;margin-inline:0;padding:8px 5vw 36px;scroll-padding-inline:5vw}
-  .promo-img{aspect-ratio:4/3}
   .promo-text{padding:18px 18px 20px}
   .promo-arrow{display:none}
   .pic .qv-hint{display:none}
@@ -497,7 +498,6 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
-  .marquee{overflow-x:auto}
 }
 </style>
 </head>
@@ -1395,9 +1395,63 @@ function renderMarquee() {
     </button>`;
   const row = base.map(cell).join('');
   const track = $('#mqTrack');
-  track.innerHTML = row + row;
-  track.style.setProperty('--dur', Math.max(24, base.length * 5) + 's');
+  track.innerHTML = row + row + row;   // three copies = endless loop in both directions
+  $('#marquee').scrollLeft = 0;        // the loop code moves it to the middle copy
 }
+
+/* Marquee: drag with the mouse, swipe with a finger, scroll sideways, or just watch it glide */
+(function setupMarquee() {
+  const box = $('#marquee');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0, last = performance.now(), pausedUntil = 0;
+  let down = false, startX = 0, startLeft = 0, moved = false;
+
+  const oneRow = () => $('#mqTrack').scrollWidth / 3;
+  const wrap = () => {
+    const r = oneRow();
+    if (r < 50) return;
+    if (box.scrollLeft >= 2 * r) { box.scrollLeft -= r; pos = box.scrollLeft; }
+    else if (box.scrollLeft < r) { box.scrollLeft += r; pos = box.scrollLeft; }
+  };
+  const pause = ms => { pausedUntil = performance.now() + ms; };
+
+  box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft; wrap(); }, { passive: true });
+
+  // mouse drag
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; moved = false; startX = e.clientX; startLeft = box.scrollLeft; pause(4000);
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 5) { moved = true; box.classList.add('dragging'); }
+    if (moved) { box.scrollLeft = startLeft - dx; pause(4000); }
+  });
+  const end = () => {
+    if (!down) return;
+    down = false; box.classList.remove('dragging'); pause(2500);
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  // a drag must not count as a click on a product
+  box.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+  // touch / wheel / keyboard focus: stop gliding while the visitor is in control
+  ['touchstart', 'touchmove', 'wheel'].forEach(ev => box.addEventListener(ev, () => pause(3500), { passive: true }));
+  box.addEventListener('mouseenter', () => pause(1200));
+  box.addEventListener('focusin', () => pause(6000));
+
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    if (!reduce && now > pausedUntil && !document.hidden && state.view === 'home' && !$('#marquee').hidden) {
+      pos += dt * 0.045;           // ~45px per second
+      box.scrollLeft = pos;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 function renderHeroArt() {
   const seen = new Set();
@@ -1445,7 +1499,7 @@ function renderPromos() {
   $('#promoTrack').innerHTML = list.map(p => {
     const theme = PROMO_THEMES.includes(p.theme) ? p.theme : 'seasonal';
     const frame = isImageValue(p.image)
-      ? `<div class="promo-img"><img src="${esc(p.image)}" alt="${esc(promoText(p, 'title'))}" loading="lazy" onerror="this.parentNode.className='promo-img art';this.outerHTML='<span class=&quot;art-mark&quot; aria-hidden=&quot;true&quot;>${deco[theme]}</span>'"></div>`
+      ? `<div class="promo-img"><img src="${esc(p.image)}" alt="${esc(promoText(p, 'title'))}" onerror="this.parentNode.className='promo-img art';this.outerHTML='<span class=&quot;art-mark&quot; aria-hidden=&quot;true&quot;>${deco[theme]}</span>'"></div>`
       : `<div class="promo-img art" aria-hidden="true"><span class="art-mark">${deco[theme]}</span></div>`;
     return `
       <article class="promo t-${theme}">
