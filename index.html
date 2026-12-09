@@ -317,50 +317,58 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 .promo-chips .tab:not(.active){background:#fff}
 .mq-price s{opacity:.6;margin-inline-end:6px;font-weight:400}
 .promo-viewport{position:relative}
-.promo-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 10px}
+.promo-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 18px 40px;scroll-padding-inline:18px;margin-inline:-12px;-webkit-overflow-scrolling:touch}
 .promo-track::-webkit-scrollbar{display:none}
-.promo{position:relative;flex:0 0 100%;scroll-snap-align:center;min-height:270px;display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden;border-radius:6px;border:1px solid var(--line);text-align:start;animation:rise .5s ease both}
-.promo-text{position:relative;z-index:1;padding:34px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
-.promo-badge{display:inline-block;font-family:'Cinzel',Georgia,serif;font-size:.78rem;letter-spacing:.18em;padding:6px 14px;border-radius:30px}
-.promo h3{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1}
-.promo p{font-size:.92rem;max-width:440px;opacity:.88}
-.promo-timer{font-size:.78rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.promo-timer b{display:inline-block;min-width:38px;text-align:center;padding:5px 6px;border-radius:4px;font-size:.95rem}
-.promo .btn{margin-top:8px}
-.promo-img{position:relative;min-height:100%}
-.promo.no-img{grid-template-columns:1fr}
-.promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promo-img::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-/* themes */
-.promo.t-blackfriday{background:radial-gradient(ellipse at 80% 0,rgba(197,160,115,.25),transparent 55%),linear-gradient(135deg,#0B0908,#1D1814);color:#F3E9DA;border-color:rgba(197,160,115,.35)}
-.t-blackfriday h3{background:linear-gradient(100deg,#B88A55,#F6E3BF 40%,#C5A073 60%,#F6E3BF 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-.t-blackfriday .promo-badge{background:var(--gold);color:var(--noir)}
+
+/* Offer card: image on top in its own frame, text below (nothing overlays the photo) */
+.promo{--pa:var(--bronze);--pa-ink:#fff;--ink:var(--espresso);--sub:var(--brown);
+  flex:0 0 calc((100% - 40px) / 3);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;
+  background:#FFFDF9;color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(43,33,24,.05),0 10px 22px rgba(43,33,24,.09);text-align:start;
+  transition:transform .35s ease,box-shadow .35s ease;animation:rise .5s ease both}
+.promo:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(43,33,24,.06),0 14px 28px rgba(43,33,24,.14)}
+.promo-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand);border-bottom:3px solid var(--pa)}
+.promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.promo:hover .promo-img img{transform:scale(1.04)}
+.promo-img.art{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(140deg,var(--cream),var(--sand) 60%,#E4D3BC)}
+.promo-img.art .art-mark{font-family:'Cinzel',Georgia,serif;font-size:clamp(3.4rem,9vw,5.6rem);line-height:1;color:var(--gold);opacity:.55}
+.promo-text{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 20px 22px;flex:1}
+.promo-badge{display:inline-block;max-width:100%;font-family:'Cinzel','Cairo',Georgia,serif;font-size:.7rem;letter-spacing:.16em;padding:5px 12px;border-radius:30px;background:var(--pa);color:var(--pa-ink);line-height:1.5}
+html[dir="rtl"] .promo-badge{letter-spacing:0;font-size:.8rem}
+.promo h3{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.2;color:var(--ink)}
+.promo p{font-size:.88rem;line-height:1.65;color:var(--sub);margin:0}
+.promo-timer{font-size:.74rem;letter-spacing:.06em;font-variant-numeric:tabular-nums;display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--sub)}
+.promo-timer > span:first-child{flex-basis:100%}
+.promo-timer b{display:inline-block;min-width:36px;text-align:center;padding:4px 6px;border-radius:4px;font-size:.9rem;background:var(--sand);color:var(--ink)}
+.promo .btn{margin-top:auto;align-self:stretch;text-align:center;background:var(--pa);border-color:var(--pa);color:var(--pa-ink)}
+.promo .btn:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
+
+/* Themes: only accents change, the card stays cream/espresso/blush/noir below the photo */
+.promo.t-blackfriday{--pa:var(--gold);--pa-ink:var(--noir);--ink:#F6E3BF;--sub:#D9C8AE;border-color:rgba(197,160,115,.4)}
+.promo.t-blackfriday{background:linear-gradient(180deg,#1D1814,#14110F)}
 .t-blackfriday .promo-timer b{background:rgba(197,160,115,.16);color:#F6E3BF}
-.t-blackfriday .btn{background:var(--gold);border-color:var(--gold);color:var(--noir)}
-.t-blackfriday .btn:hover{background:#F6E3BF;border-color:#F6E3BF}
-.t-blackfriday .promo-img::before{background:linear-gradient(90deg,#16120F,transparent 45%)}
-html[dir="rtl"] .t-blackfriday .promo-img::before{background:linear-gradient(270deg,#16120F,transparent 45%)}
-.promo.t-women{background:linear-gradient(135deg,var(--blush),var(--blush2));color:var(--rose-ink);border-color:rgba(158,94,86,.3)}
-.t-women .promo-badge{background:var(--rose);color:#fff}
-.t-women .promo-timer b{background:rgba(255,255,255,.6)}
-.t-women .btn{background:var(--rose);border-color:var(--rose);color:#fff}
+.t-blackfriday .btn:hover{background:#F6E3BF;border-color:#F6E3BF;color:var(--noir)}
+.t-blackfriday .promo-img.art{background:radial-gradient(circle at 30% 25%,rgba(197,160,115,.35),transparent 55%),linear-gradient(140deg,#241E1A,#0B0908)}
+.promo.t-women{--pa:var(--rose);--ink:var(--rose-ink);--sub:#7A5650;border-color:rgba(158,94,86,.3)}
+.promo.t-women{background:#FFF8F6}
+.t-women .promo-timer b{background:var(--blush)}
+.t-women .promo-img{background:var(--blush)}
+.t-women .promo-img.art{background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(140deg,var(--blush),var(--blush2))}
+.t-women .promo-img.art .art-mark{color:var(--rose)}
 .t-women .btn:hover{background:var(--rose-ink);border-color:var(--rose-ink)}
-.promo.t-men{background:linear-gradient(135deg,var(--noir2),var(--noir));color:#F0E8DD;border-color:rgba(197,160,115,.3)}
-.t-men .promo-badge{border:1px solid var(--gold);color:var(--gold)}
-.t-men .promo-timer b{background:rgba(197,160,115,.14)}
-.t-men .btn{background:transparent;border-color:var(--gold);color:var(--gold)}
-.t-men .btn:hover{background:var(--gold);color:var(--noir)}
-.promo.t-seasonal{background:linear-gradient(135deg,#FFFBF5,#EADBC6);color:var(--espresso)}
-.t-seasonal .promo-badge{background:var(--espresso);color:var(--cream)}
-.t-seasonal .promo-timer b{background:rgba(255,255,255,.7)}
-.t-seasonal .btn{background:var(--bronze);border-color:var(--bronze);color:#fff}
-.promo-deco{position:absolute;inset-inline-end:-30px;bottom:-60px;font-family:'Cinzel',Georgia,serif;font-size:12rem;line-height:1;opacity:.07;pointer-events:none}
+.promo.t-men{--pa:var(--gold);--pa-ink:var(--noir);--ink:#F0E8DD;--sub:#CDBFAC;border-color:rgba(197,160,115,.35);background:linear-gradient(180deg,var(--noir2),var(--noir))}
+.t-men .promo-timer b{background:rgba(197,160,115,.14);color:#F0E8DD}
+.t-men .btn:hover{background:#F6E3BF;border-color:#F6E3BF;color:var(--noir)}
+.t-men .promo-img.art{background:radial-gradient(circle at 30% 25%,rgba(197,160,115,.28),transparent 55%),linear-gradient(140deg,var(--noir2),var(--noir))}
+.promo.t-seasonal{--pa:var(--bronze);background:#FFFDF9}
+.t-seasonal .promo-img.art .art-mark{color:var(--bronze)}
 .promo-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .promo-dots button{width:8px;height:8px;border-radius:8px;background:var(--line);transition:.3s}
 .promo-dots button.on{width:26px;background:var(--bronze)}
-.promo-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.1rem}
-.promo-arrow.prev{inset-inline-start:-18px}
-.promo-arrow.next{inset-inline-end:-18px}
+.promo-arrow{position:absolute;top:32%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.3rem;line-height:1;color:var(--espresso);transition:.25s}
+.promo-arrow:hover{background:var(--espresso);color:#fff}
+.promo-arrow.prev{inset-inline-start:-20px}
+.promo-arrow.next{inset-inline-end:-20px}
 html[dir="rtl"] .promo-arrow span{display:inline-block;transform:scaleX(-1)}
 
 /* ========== SHOP THEMES (Women blush / Men noir) ========== */
@@ -420,6 +428,9 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 
 /* ========== RESPONSIVE ========== */
+@media (max-width:1060px) and (min-width:721px){
+  .promo{flex-basis:calc((100% - 20px) / 2)}
+}
 @media (max-width:860px){
   body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
   .topnav{display:none}
@@ -471,12 +482,11 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
   .admin-item{flex-wrap:wrap}
   .emblem{width:48px;height:48px}
   .promos{padding:40px 0 4px}
-  .promo{flex-basis:90%;grid-template-columns:1fr;grid-template-rows:150px auto;min-height:0}
-  .promo-img{grid-row:1;min-height:150px}
-  .promo-text{grid-row:2;padding:22px 20px 24px}
-  .promo-img::before{background:none!important}
-  .promo.no-img{grid-template-rows:auto;min-height:250px}
-  .promo.no-img .promo-text{grid-row:1}
+  .promo-viewport{margin-inline:-4vw}
+  .promo{flex-basis:78vw;max-width:340px}
+  .promo-track{gap:14px;margin-inline:0;padding:8px 5vw 36px;scroll-padding-inline:5vw}
+  .promo-img{aspect-ratio:4/3}
+  .promo-text{padding:18px 18px 20px}
   .promo-arrow{display:none}
   .pic .qv-hint{display:none}
   .modal.qv{top:auto;bottom:0;left:0;width:100%;height:auto;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0;transform:translateY(100%)}
@@ -1434,10 +1444,12 @@ function renderPromos() {
   const deco = { blackfriday: 'BF', women: 'W', men: 'M', seasonal: '✦' };
   $('#promoTrack').innerHTML = list.map(p => {
     const theme = PROMO_THEMES.includes(p.theme) ? p.theme : 'seasonal';
-    const img = isImageValue(p.image) ? `<div class="promo-img"><img src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
+    const frame = isImageValue(p.image)
+      ? `<div class="promo-img"><img src="${esc(p.image)}" alt="${esc(promoText(p, 'title'))}" loading="lazy" onerror="this.parentNode.className='promo-img art';this.outerHTML='<span class=&quot;art-mark&quot; aria-hidden=&quot;true&quot;>${deco[theme]}</span>'"></div>`
+      : `<div class="promo-img art" aria-hidden="true"><span class="art-mark">${deco[theme]}</span></div>`;
     return `
-      <article class="promo t-${theme} ${img ? '' : 'no-img'}">
-        ${img ? '' : `<span class="promo-deco" aria-hidden="true">${deco[theme]}</span>`}
+      <article class="promo t-${theme}">
+        ${frame}
         <div class="promo-text">
           ${p.badge ? `<span class="promo-badge" dir="auto">${esc(p.badge)}</span>` : ''}
           <h3 dir="auto">${esc(promoText(p, 'title'))}</h3>
@@ -1445,16 +1457,15 @@ function renderPromos() {
           ${promoEnd(p) ? `<div class="promo-timer" data-ends="${promoEnd(p)}"></div>` : ''}
           <a href="#products" class="btn" data-filter="${esc(p.target || 'sale')}">${esc(tr('shopOffer'))}</a>
         </div>
-        ${img}
       </article>`;
   }).join('');
   $('#promoDots').innerHTML = list.length > 1
     ? list.map((_, i) => `<button type="button" data-promo-dot="${i}" aria-label="Offer ${i + 1}"></button>`).join('')
     : '';
-  $$('.promo-arrow').forEach(a => { a.hidden = list.length < 2; });
   promoIndex = 0;
   $('#promoTrack').scrollTo({ left: 0 });
   updatePromoDots();
+  requestAnimationFrame(syncPromoNav);
   tickTimers();
   clearInterval(promoTimer);
   promoTimer = setInterval(tickTimers, 1000);
@@ -1478,27 +1489,41 @@ function tickTimers() {
   });
 }
 
+// Distance from the track's start edge (left in LTR, right in RTL) to a card's start edge
+function promoOffset(card) {
+  const t = $('#promoTrack').getBoundingClientRect(), c = card.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle($('#promoTrack')).paddingLeft) || 0;
+  return document.documentElement.dir === 'rtl' ? (t.right - pad) - c.right : c.left - (t.left + pad);
+}
 function goPromo(i) {
   const track = $('#promoTrack');
   const cards = track.children;
   if (!cards.length) return;
   promoIndex = Math.max(0, Math.min(cards.length - 1, i));
-  const c = cards[promoIndex].getBoundingClientRect(), t = track.getBoundingClientRect();
-  track.scrollBy({ left: (c.left + c.width / 2) - (t.left + t.width / 2), behavior: 'smooth' });
+  const d = promoOffset(cards[promoIndex]);
+  track.scrollBy({ left: document.documentElement.dir === 'rtl' ? -d : d, behavior: 'smooth' });
   updatePromoDots();
 }
 function updatePromoDots() {
   $$('#promoDots button').forEach((b, i) => b.classList.toggle('on', i === promoIndex));
 }
+// Hide arrows/dots when every card already fits on screen
+function syncPromoNav() {
+  const track = $('#promoTrack');
+  const scrollable = track.scrollWidth > track.clientWidth + 4;
+  $$('.promo-arrow').forEach(a => { a.hidden = !scrollable; });
+  $('#promoDots').hidden = !scrollable;
+}
+window.addEventListener('resize', syncPromoNav);
 $('#promoTrack').addEventListener('scroll', () => {
   const track = $('#promoTrack');
-  const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
   let best = 0, dist = Infinity;
   [...track.children].forEach((c, i) => {
-    const r = c.getBoundingClientRect();
-    const d = Math.abs(r.left + r.width / 2 - mid);
+    const d = Math.abs(promoOffset(c));
     if (d < dist) { dist = d; best = i; }
   });
+  const atEnd = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4;
+  if (atEnd && track.children.length) best = track.children.length - 1;
   if (best !== promoIndex) { promoIndex = best; updatePromoDots(); }
 }, { passive: true });
 ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
