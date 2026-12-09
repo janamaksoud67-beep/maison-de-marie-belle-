@@ -6,11 +6,10 @@
 <title>Maison de Marie Belle — Luxury Skincare &amp; Body Care</title>
 <meta name="description" content="Maison de Marie Belle: luxury skincare and body care for men and women. Cash on delivery, order via store or WhatsApp.">
 <meta name="theme-color" content="#F9F6F0">
-<link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="favicon.png?v=2">
 
-<link rel="icon" type="image/jpeg" href="./images/Gemini_Generated_Image_znevrznevrznevrz.png">
-<link rel="apple-touch-icon" href="favicon.jpg">
+<!-- Browser icon: built-in MB emblem. If favicon.png or favicon.jpg exists next to index.html, it is used automatically. -->
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238A6136'/%3E%3Cstop offset='.5' stop-color='%23F1DDB8'/%3E%3Cstop offset='1' stop-color='%23926B43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='47' fill='%2314110F' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='41' y='65' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='url(%23g)'%3EM%3C/text%3E%3Ctext x='62' y='65' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='url(%23g)' stroke='%2314110F' stroke-width='3' paint-order='stroke'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="touchIcon" href="favicon.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +22,8 @@
   --espresso:#2B2118; --brown:#6E5B4B;
   --ok:#2E6F40; --warn:#9A5B13; --err:#B3402F;
   --line:rgba(146,107,67,.22);
+  --blush:#F7E6E4; --blush2:#EBC8C3; --rose:#9E5E56; --rose-ink:#4A2B27;
+  --noir:#14110F; --noir2:#241E1A;
   --shadow:0 18px 45px rgba(43,33,24,.10);
   --serif:'Cormorant Garamond','Cairo',Georgia,serif;
   --caps:'Cinzel','Cairo',Georgia,serif;
@@ -110,10 +111,17 @@ html[dir="rtl"] .topnav a,html[dir="rtl"] .topnav button{letter-spacing:0;font-s
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .hero-text{text-align:start;animation:rise .9s ease both}
-.hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);font-family:var(--caps);letter-spacing:.04em;margin:14px 0;
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.5rem);font-family:'Cinzel',Georgia,serif;letter-spacing:.05em;line-height:1.12;margin:14px 0 6px;
   background:linear-gradient(100deg,var(--espresso) 20%,var(--bronze) 45%,var(--gold) 50%,var(--espresso) 75%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
-html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.35}
+.hero-tag{font-family:'Cormorant Garamond','Cairo',Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);color:var(--bronze);margin-bottom:14px!important;display:flex;align-items:center;gap:12px}
+.hero-tag::before{content:"";width:38px;height:1px;background:var(--gold)}
+html[dir="rtl"] .hero-tag{font-style:normal}
+html[dir="rtl"] .hero h1{text-align:right}
+.ctas .btn-women{background:var(--rose);border-color:var(--rose);color:#fff}
+.ctas .btn-women:hover{background:var(--rose-ink);border-color:var(--rose-ink)}
+.ctas .btn-men{background:var(--noir);border-color:var(--noir);color:var(--gold)}
+.ctas .btn-men:hover{background:var(--noir2);border-color:var(--gold);color:#fff}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 .hero-text p{max-width:520px;margin-bottom:30px;color:var(--brown)}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
@@ -147,8 +155,14 @@ html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.35}
 .coll{position:relative;min-height:330px;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:start;overflow:hidden;border:1px solid var(--line)}
 .coll.in{transition:transform .4s,box-shadow .4s}
 .coll:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.coll-him{background:linear-gradient(150deg,#5A4433,var(--espresso));color:var(--cream)}
-.coll-her{background:linear-gradient(150deg,#FFF9F1,#E6D0B4)}
+.coll-her{background:radial-gradient(ellipse at 85% 10%,#fff 0,transparent 45%),linear-gradient(150deg,var(--blush),var(--blush2));color:var(--rose-ink);border-color:rgba(158,94,86,.28)}
+.coll-her .big{color:var(--rose);opacity:.18}
+.coll-her em{border-color:var(--rose);color:var(--rose)}
+.coll-him{background:radial-gradient(ellipse at 85% 10%,rgba(197,160,115,.18),transparent 50%),linear-gradient(150deg,var(--noir2),var(--noir));color:#F0E8DD;border-color:rgba(197,160,115,.3)}
+.coll-him .big{color:var(--gold);opacity:.16}
+.coll-him em{color:var(--gold)}
+.coll::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);transition:left .9s ease}
+.coll:hover::after{left:120%}
 .coll .big{position:absolute;inset-inline-end:20px;top:0;font-family:'Cinzel',Georgia,serif;font-size:8.5rem;opacity:.12;transition:transform .8s}
 .coll:hover .big{transform:translateY(12px) scale(1.08)}
 .coll h3{font-size:2.5rem}
@@ -292,6 +306,119 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:80;background:var(--espresso);color:var(--cream);padding:11px 20px;font-size:.84rem;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:92%;text-align:center;border-radius:2px}
 .toast.show{opacity:1}
 
+/* ========== MB EMBLEM ========== */
+.emblem{width:58px;height:58px;flex:none;display:block;filter:drop-shadow(0 4px 10px rgba(43,33,24,.14));transition:transform .5s}
+.logo:hover .emblem{transform:rotate(-6deg) scale(1.05)}
+.foot .emblem{width:64px;height:64px}
+
+/* ========== PROMOTIONS / BLACK FRIDAY ========== */
+.promos{padding:56px 0 10px}
+.promo-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-14px 0 20px}
+.promo-chips .tab:not(.active){background:#fff}
+.mq-price s{opacity:.6;margin-inline-end:6px;font-weight:400}
+.promo-viewport{position:relative}
+.promo-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 10px}
+.promo-track::-webkit-scrollbar{display:none}
+.promo{position:relative;flex:0 0 100%;scroll-snap-align:center;min-height:270px;display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden;border-radius:6px;border:1px solid var(--line);text-align:start;animation:rise .5s ease both}
+.promo-text{position:relative;z-index:1;padding:34px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
+.promo-badge{display:inline-block;font-family:'Cinzel',Georgia,serif;font-size:.78rem;letter-spacing:.18em;padding:6px 14px;border-radius:30px}
+.promo h3{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1}
+.promo p{font-size:.92rem;max-width:440px;opacity:.88}
+.promo-timer{font-size:.78rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.promo-timer b{display:inline-block;min-width:38px;text-align:center;padding:5px 6px;border-radius:4px;font-size:.95rem}
+.promo .btn{margin-top:8px}
+.promo-img{position:relative;min-height:100%}
+.promo.no-img{grid-template-columns:1fr}
+.promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo-img::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+/* themes */
+.promo.t-blackfriday{background:radial-gradient(ellipse at 80% 0,rgba(197,160,115,.25),transparent 55%),linear-gradient(135deg,#0B0908,#1D1814);color:#F3E9DA;border-color:rgba(197,160,115,.35)}
+.t-blackfriday h3{background:linear-gradient(100deg,#B88A55,#F6E3BF 40%,#C5A073 60%,#F6E3BF 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.t-blackfriday .promo-badge{background:var(--gold);color:var(--noir)}
+.t-blackfriday .promo-timer b{background:rgba(197,160,115,.16);color:#F6E3BF}
+.t-blackfriday .btn{background:var(--gold);border-color:var(--gold);color:var(--noir)}
+.t-blackfriday .btn:hover{background:#F6E3BF;border-color:#F6E3BF}
+.t-blackfriday .promo-img::before{background:linear-gradient(90deg,#16120F,transparent 45%)}
+html[dir="rtl"] .t-blackfriday .promo-img::before{background:linear-gradient(270deg,#16120F,transparent 45%)}
+.promo.t-women{background:linear-gradient(135deg,var(--blush),var(--blush2));color:var(--rose-ink);border-color:rgba(158,94,86,.3)}
+.t-women .promo-badge{background:var(--rose);color:#fff}
+.t-women .promo-timer b{background:rgba(255,255,255,.6)}
+.t-women .btn{background:var(--rose);border-color:var(--rose);color:#fff}
+.t-women .btn:hover{background:var(--rose-ink);border-color:var(--rose-ink)}
+.promo.t-men{background:linear-gradient(135deg,var(--noir2),var(--noir));color:#F0E8DD;border-color:rgba(197,160,115,.3)}
+.t-men .promo-badge{border:1px solid var(--gold);color:var(--gold)}
+.t-men .promo-timer b{background:rgba(197,160,115,.14)}
+.t-men .btn{background:transparent;border-color:var(--gold);color:var(--gold)}
+.t-men .btn:hover{background:var(--gold);color:var(--noir)}
+.promo.t-seasonal{background:linear-gradient(135deg,#FFFBF5,#EADBC6);color:var(--espresso)}
+.t-seasonal .promo-badge{background:var(--espresso);color:var(--cream)}
+.t-seasonal .promo-timer b{background:rgba(255,255,255,.7)}
+.t-seasonal .btn{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.promo-deco{position:absolute;inset-inline-end:-30px;bottom:-60px;font-family:'Cinzel',Georgia,serif;font-size:12rem;line-height:1;opacity:.07;pointer-events:none}
+.promo-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.promo-dots button{width:8px;height:8px;border-radius:8px;background:var(--line);transition:.3s}
+.promo-dots button.on{width:26px;background:var(--bronze)}
+.promo-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.1rem}
+.promo-arrow.prev{inset-inline-start:-18px}
+.promo-arrow.next{inset-inline-end:-18px}
+html[dir="rtl"] .promo-arrow span{display:inline-block;transform:scaleX(-1)}
+
+/* ========== SHOP THEMES (Women blush / Men noir) ========== */
+#productsSection{transition:background .5s ease,color .5s ease}
+.tag-women{background:var(--blush)!important;color:var(--rose)!important;border-color:rgba(158,94,86,.3)!important}
+.tag-men{background:var(--noir)!important;color:var(--gold)!important;border-color:var(--noir)!important}
+.tag.sale{background:#B3402F;color:#fff;border-color:#B3402F}
+.price s{font-size:1.05rem;color:var(--brown);opacity:.7;margin-inline-end:6px;font-weight:500}
+body[data-shop="women"] #productsSection{background:linear-gradient(180deg,var(--blush),#F2DAD6)}
+body[data-shop="women"] #productsSection .tab.active{background:var(--rose);border-color:var(--rose)}
+body[data-shop="women"] #productsSection .eyebrow,body[data-shop="women"] #productsSection .price{color:var(--rose)}
+body[data-shop="women"] #productsSection .card{border-color:rgba(158,94,86,.22)}
+body[data-shop="women"] #productsSection .btn-line{border-color:var(--rose)}
+body[data-shop="women"] #productsSection .btn-line:hover{background:var(--rose);color:#fff}
+body[data-shop="men"] #productsSection{background:linear-gradient(180deg,var(--noir),#1B1613);color:#F0E8DD}
+body[data-shop="men"] #productsSection .title h2{color:#F6EEE2}
+body[data-shop="men"] #productsSection .eyebrow,body[data-shop="men"] #productsSection .price,body[data-shop="men"] #productsSection .stars{color:var(--gold)}
+body[data-shop="men"] #productsSection .tab{background:var(--noir2);color:#E6DACA;border-color:rgba(197,160,115,.25)}
+body[data-shop="men"] #productsSection .tab.active{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+body[data-shop="men"] #productsSection .search input{background:var(--noir2);color:#F0E8DD;border-color:rgba(197,160,115,.3)}
+body[data-shop="men"] #productsSection .card{background:var(--noir2);border-color:rgba(197,160,115,.2)}
+body[data-shop="men"] #productsSection .muted,body[data-shop="men"] #productsSection .empty,body[data-shop="men"] #productsSection .price s{color:#BFAF9C}
+body[data-shop="men"] #productsSection .btn-line{color:#F0E8DD;border-color:var(--gold)}
+body[data-shop="men"] #productsSection .btn-line:hover,body[data-shop="men"] #productsSection .btn.added{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+
+/* clickable products */
+[data-qv]{cursor:pointer}
+.pic .qv-hint{position:absolute;inset-inline:12px;bottom:12px;background:rgba(20,17,15,.78);color:#fff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px;border-radius:2px;opacity:0;transform:translateY(8px);transition:.3s}
+html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
+.card:hover .qv-hint{opacity:1;transform:none}
+.hero-art img{cursor:pointer}
+.flash{animation:flash 1.6s ease}
+#checkout,.card{scroll-margin-top:96px}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--gold),var(--shadow)}}
+
+/* ========== QUICK VIEW ========== */
+.modal.qv{width:min(900px,94%)}
+.qv-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.qv-img{position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.qv-img img{width:100%;height:100%;object-fit:cover;animation:zoomIn .6s ease both}
+@keyframes zoomIn{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+.qv-info{display:flex;flex-direction:column;gap:8px}
+.qv-info h3{font-size:clamp(1.7rem,3.5vw,2.3rem)}
+.qv-info .price{font-size:2rem;margin:4px 0}
+.qv-qty{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.qv-qty .qty{margin:0}
+.qv-qty .qty button{width:40px;height:40px;font-size:1.1rem}
+.qv-qty .qty span{min-width:34px;font-size:1rem}
+.qv-note{font-size:.8rem;color:var(--brown);display:flex;gap:8px;align-items:center}
+.qv-note::before{content:"✦";color:var(--gold)}
+.btn-wa{background:#25D366;border-color:#25D366;color:#fff}
+.btn-wa:hover{background:#1DA851;border-color:#1DA851}
+
+/* admin promos */
+.promo-admin{border-inline-start:4px solid var(--gold)}
+.promo-admin.off{opacity:.55}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+
 /* ========== RESPONSIVE ========== */
 @media (max-width:860px){
   body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
@@ -315,6 +442,9 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
   .hero{padding:40px 0 56px}
   .hero-grid{grid-template-columns:1fr;gap:10px}
   .hero-text{text-align:center}
+  .hero h1,html[dir="rtl"] .hero h1{text-align:center}
+  .hero-tag{justify-content:center}
+  .hero-tag::before{display:none}
   .hero-text p{margin-inline:auto}
   .ctas{justify-content:center}
   .hero-art{height:300px;max-width:360px;width:100%;margin:10px auto 0}
@@ -339,6 +469,20 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
   .modal{left:0;top:0;width:100%;height:100%;height:100dvh;max-height:none;transform:translateY(16px)}
   .modal.open{transform:none}
   .admin-item{flex-wrap:wrap}
+  .emblem{width:48px;height:48px}
+  .promos{padding:40px 0 4px}
+  .promo{flex-basis:90%;grid-template-columns:1fr;grid-template-rows:150px auto;min-height:0}
+  .promo-img{grid-row:1;min-height:150px}
+  .promo-text{grid-row:2;padding:22px 20px 24px}
+  .promo-img::before{background:none!important}
+  .promo.no-img{grid-template-rows:auto;min-height:250px}
+  .promo.no-img .promo-text{grid-row:1}
+  .promo-arrow{display:none}
+  .pic .qv-hint{display:none}
+  .modal.qv{top:auto;bottom:0;left:0;width:100%;height:auto;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0;transform:translateY(100%)}
+  .modal.qv.open{transform:none}
+  .qv-grid{grid-template-columns:1fr;gap:16px}
+  .qv-img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -350,13 +494,36 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 
 <body>
 
+<!-- MB monogram emblem (used in header & footer) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mbGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6136"/><stop offset=".35" stop-color="#E9D1A6"/>
+      <stop offset=".55" stop-color="#A97C4C"/><stop offset=".8" stop-color="#F3E2C0"/><stop offset="1" stop-color="#926B43"/>
+    </linearGradient>
+    <radialGradient id="mbSilk" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBF6EF"/><stop offset="1" stop-color="#EFE3D3"/>
+    </radialGradient>
+  </defs>
+  <symbol id="mbEmblem" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="url(#mbSilk)" stroke="url(#mbGold)" stroke-width="1.8"/>
+    <circle cx="50" cy="50" r="43.5" fill="none" stroke="url(#mbGold)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.1 3.05"/>
+    <circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#mbGold)" stroke-width=".5" opacity=".8"/>
+    <path d="M16 66 C 30 52, 46 80, 62 62 S 80 44, 86 40" fill="none" stroke="url(#mbGold)" stroke-width="1.1" opacity=".55"/>
+    <path d="M18 70 C 32 58, 48 84, 64 66 S 80 50, 84 46" fill="none" stroke="url(#mbGold)" stroke-width=".5" opacity=".45"/>
+    <text x="42" y="64" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="40" font-weight="600" fill="url(#mbGold)">M</text>
+    <text x="61" y="64" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="40" font-weight="600" fill="url(#mbGold)" stroke="#FBF6EF" stroke-width="2.4" paint-order="stroke">B</text>
+    <path d="M50 12.5 l2.2 2.8 -2.2 2.8 -2.2 -2.8z M50 81.9 l2.2 2.8 -2.2 2.8 -2.2 -2.8z" fill="url(#mbGold)"/>
+  </symbol>
+</svg>
+
 <header>
   <div class="wrap bar">
     <button class="icon" id="menuBtn" data-open-menu aria-label="Menu">
       <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
       <span class="badge alert" data-pending hidden>0</span>
     </button>
-    <a href="#home" class="logo" aria-label="Maison de Marie Belle"><span class="mono">MB</span></a>
+    <a href="#home" class="logo" aria-label="Maison de Marie Belle"><svg class="emblem" role="img" aria-label="MB"><use href="#mbEmblem"/></svg></a>
     <nav class="topnav" aria-label="Main">
       <a href="#home" data-nav="home" data-i18n="navHome">Home</a>
       <a href="#products" data-nav="products" data-i18n="navProducts">Products</a>
@@ -377,15 +544,30 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">Maison de Marie Belle</p>
-        <h1 data-i18n="heroTitle">THE ART OF<br>SELF-CARE</h1>
+        <p class="eyebrow" data-i18n="subBrand">Luxury Skincare &amp; Body Care</p>
+        <h1 dir="ltr">MAISON DE<br>MARIE BELLE</h1>
+        <p class="hero-tag" data-i18n="tagline">The Art of Self-Care</p>
         <p data-i18n="heroDesc"></p>
         <div class="ctas">
-          <a href="#products" class="btn btn-solid" data-filter="men" data-i18n="shopMen">Shop Men</a>
-          <a href="#products" class="btn btn-line" data-filter="women" data-i18n="shopWomen">Shop Women</a>
+          <a href="#products" class="btn btn-women" data-filter="women" data-i18n="shopWomen">Shop Women</a>
+          <a href="#products" class="btn btn-men" data-filter="men" data-i18n="shopMen">Shop Men</a>
         </div>
       </div>
       <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Offers & Black Friday (managed from Admin > Offers) -->
+  <section class="promos" id="promos" hidden>
+    <div class="wrap">
+      <div class="title"><p class="eyebrow" data-i18n="promoEye">Limited Time</p><h2 data-i18n="promoTitle">Offers &amp; Black Friday</h2></div>
+      <div class="promo-chips" id="promoChips"></div>
+      <div class="promo-viewport">
+        <button type="button" class="promo-arrow prev" data-promo-step="-1" aria-label="Previous offer"><span>‹</span></button>
+        <div class="promo-track" id="promoTrack"></div>
+        <button type="button" class="promo-arrow next" data-promo-step="1" aria-label="Next offer"><span>›</span></button>
+      </div>
+      <div class="promo-dots" id="promoDots"></div>
     </div>
   </section>
 
@@ -399,13 +581,13 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
     <div class="wrap">
       <div class="title reveal"><p class="eyebrow" data-i18n="collEye"></p><h2 data-i18n="collTitle"></h2></div>
       <div class="duo">
-        <a href="#products" class="coll coll-him reveal" data-filter="men">
-          <span class="big">M</span><h3 data-i18n="forHim"></h3>
-          <p data-i18n="forHimDesc"></p><em data-i18n="discoverMen"></em>
-        </a>
-        <a href="#products" class="coll coll-her reveal d1" data-filter="women">
+        <a href="#products" class="coll coll-her reveal" data-filter="women">
           <span class="big">W</span><h3 data-i18n="forHer"></h3>
           <p data-i18n="forHerDesc"></p><em data-i18n="discoverWomen"></em>
+        </a>
+        <a href="#products" class="coll coll-him reveal d1" data-filter="men">
+          <span class="big">M</span><h3 data-i18n="forHim"></h3>
+          <p data-i18n="forHimDesc"></p><em data-i18n="discoverMen"></em>
         </a>
       </div>
     </div>
@@ -443,7 +625,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 
 <!-- ===================== PRODUCTS ===================== -->
 <div class="view" data-view="products" hidden>
-  <section class="catalog page">
+  <section class="catalog page" id="productsSection">
     <div class="wrap">
       <div class="title"><p class="eyebrow" data-i18n="boutiqueEye"></p><h2 data-i18n="ourProducts"></h2></div>
       <div class="search">
@@ -455,6 +637,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
         <button class="tab" data-filter="women" data-i18n="tabWomen">Women</button>
         <button class="tab" data-filter="men" data-i18n="tabMen">Men</button>
         <button class="tab" data-filter="best" data-i18n="tabBest">Best Sellers</button>
+        <button class="tab" data-filter="sale" data-i18n="tabSale">Offers</button>
       </div>
       <div class="grid" id="grid"></div>
       <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
@@ -535,7 +718,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 
 <footer>
   <div class="wrap foot">
-    <span class="mono mono-light">MB</span>
+    <svg class="emblem" aria-hidden="true"><use href="#mbEmblem"/></svg>
     <div><b>MAISON DE MARIE BELLE</b><p data-i18n="subBrand"></p><p data-i18n="tagline"></p></div>
   </div>
   <p class="copy">© <span id="year"></span> Maison de Marie Belle. <span data-i18n="rights"></span></p>
@@ -604,6 +787,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
       <div class="tabs">
         <button class="tab active" data-pane="paneProducts" data-i18n="tabProducts"></button>
         <button class="tab" data-pane="paneOrders"><span data-i18n="tabOrders"></span> (<span id="ordersCount">0</span>)</button>
+        <button class="tab" data-pane="panePromos" data-i18n="tabPromos"></button>
         <button class="tab" data-pane="paneSettings" data-i18n="tabSettings"></button>
       </div>
 
@@ -617,6 +801,7 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
             <label><span data-i18n="pPrice"></span><input name="price" type="number" min="0.01" step="0.01" required></label>
             <label><span data-i18n="pSize"></span><input name="size" dir="auto" placeholder="100ml" required></label>
             <label><span data-i18n="pRating"></span><input name="rating" type="number" min="0" max="5" step="0.1" value="0"></label>
+            <label><span data-i18n="pOldPrice"></span><input name="oldPrice" type="number" min="0" step="0.01" placeholder="0"></label>
           </div>
           <div class="img-field">
             <span class="lbl" data-i18n="pImg"></span>
@@ -640,6 +825,54 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
 
       <div id="paneOrders" class="pane" hidden><div id="orders"></div></div>
 
+      <div id="panePromos" class="pane" hidden>
+        <form id="promoForm">
+          <input type="hidden" name="id">
+          <input type="hidden" name="image">
+          <div class="row2">
+            <label><span data-i18n="prTitle"></span><input name="title" dir="ltr" maxlength="80" required placeholder="Black Friday Edit"></label>
+            <label><span data-i18n="prTitleAr"></span><input name="titleAr" dir="rtl" maxlength="80" placeholder="عروض الجمعة السوداء"></label>
+            <label><span data-i18n="prSub"></span><input name="subtitle" dir="ltr" maxlength="160"></label>
+            <label><span data-i18n="prSubAr"></span><input name="subtitleAr" dir="rtl" maxlength="160"></label>
+            <label><span data-i18n="prBadge"></span><input name="badge" dir="auto" maxlength="24" placeholder="-30%"></label>
+            <label><span data-i18n="prTheme"></span>
+              <select name="theme">
+                <option value="blackfriday">Black Friday</option>
+                <option value="women">Women / نسائي</option>
+                <option value="men">Men / رجالي</option>
+                <option value="seasonal">Seasonal / موسمي</option>
+              </select></label>
+            <label><span data-i18n="prTarget"></span>
+              <select name="target">
+                <option value="sale">Offers / العروض</option>
+                <option value="all">All / الكل</option>
+                <option value="women">Women / نسائي</option>
+                <option value="men">Men / رجالي</option>
+                <option value="best">Best Sellers / الأكثر مبيعاً</option>
+              </select></label>
+            <label><span data-i18n="prEnds"></span><input name="endsAt" type="datetime-local"></label>
+          </div>
+          <div class="img-field">
+            <span class="lbl" data-i18n="prImg"></span>
+            <div class="img-row">
+              <img id="promoPreview" alt="" style="width:120px;height:80px;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none">
+              <div class="img-actions">
+                <input type="file" id="promoFile" accept="image/*" hidden>
+                <button type="button" class="btn btn-solid btn-sm" id="promoPick" data-i18n="pUpload"></button>
+                <span class="or" data-i18n="or"></span>
+                <input type="url" id="promoUrl" data-i18n-ph="pUrlPh" inputmode="url">
+                <button type="button" class="link" id="promoClear" hidden data-i18n="pRemoveImg"></button>
+              </div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="active" checked> <span data-i18n="prActive"></span></label>
+          <button class="btn btn-solid btn-sm" id="savePromo"></button>
+          <button type="button" class="btn btn-line btn-sm" id="cancelPromo" hidden data-i18n="cancelEdit"></button>
+        </form>
+        <p class="muted" style="margin:14px 0 10px" data-i18n="prHelp"></p>
+        <div id="adminPromos"></div>
+      </div>
+
       <div id="paneSettings" class="pane" hidden>
         <form id="settingsForm">
           <label><span data-i18n="sWa"></span><input name="whatsapp" inputmode="numeric" required></label>
@@ -652,6 +885,12 @@ html[dir="rtl"] .img-field .lbl{letter-spacing:0;font-size:.85rem;text-transform
       </div>
     </div>
   </div>
+</div>
+
+<!-- Product quick view -->
+<div class="modal qv" id="quick" role="dialog" aria-label="Product">
+  <div class="panel-head"><h2 data-i18n="quickTitle">Quick view</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="panel-body"><div class="qv-grid" id="qvBody"></div></div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -765,7 +1004,20 @@ const I18N = {
     newOrderAlert: ref => `New order received: ${ref}`,
     syncOn: 'Cloud sync is ON — products, settings and orders are saved in Firebase.',
     syncOff: 'Local mode — add your Firebase config in the code to enable cloud sync.',
-    stPending: 'Pending', stConfirmed: 'Confirmed', stDelivered: 'Delivered', stCancelled: 'Cancelled'
+    stPending: 'Pending', stConfirmed: 'Confirmed', stDelivered: 'Delivered', stCancelled: 'Cancelled',
+    tabSale: 'Offers', promoEye: 'Limited Time', promoTitle: 'Offers & Black Friday',
+    chipAll: 'All offers', thBlackfriday: 'Black Friday', thWomen: 'Women', thMen: 'Men', thSeasonal: 'Seasonal',
+    shopOffer: 'Shop the offer', endsIn: 'Ends in', dShort: 'd', save: p => `-${p}%`,
+    quickTitle: 'Quick view', quickHint: 'Quick view', orderNow: 'Order now', orderWaNow: 'Order this on WhatsApp',
+    viewInShop: 'See it in the boutique', codNote: 'Cash on delivery • Order in the store or on WhatsApp',
+    waProduct: (n, s, q, p) => `Hello Maison de Marie Belle, I would like to order:\n• ${n} (${s}) x${q} = ${p}\nPayment: Cash on Delivery`,
+    tabPromos: 'Offers', pOldPrice: 'Old price before discount ($, optional)',
+    prTitle: 'Title (English)', prTitleAr: 'Title (Arabic, optional)', prSub: 'Subtitle (English)', prSubAr: 'Subtitle (Arabic, optional)',
+    prBadge: 'Badge (e.g. -30%)', prTheme: 'Style', prTarget: 'Button opens', prEnds: 'Ends at (optional countdown)',
+    prImg: 'Banner image (optional)', prActive: 'Show on website', addPromo: 'Add offer', savePromo: 'Save offer',
+    prHelp: 'Tip: to show products in "Offers", set an old price higher than the price on each product.',
+    hide: 'Hide', show: 'Show', noPromos: 'No offers yet.', confirmDelPromo: 'Delete this offer?',
+    errPromo: 'Please write a title.', promoTooBig: 'Offers are too large — use smaller images or image links.', expired: 'Expired'
   },
   ar: {
     navHome: 'الرئيسية', navProducts: 'المنتجات', navContact: 'تواصل معنا', navCart: 'السلة', navSettings: 'الإعدادات',
@@ -842,7 +1094,20 @@ const I18N = {
     newOrderAlert: ref => `وصل طلب جديد برقم: ${ref}`,
     syncOn: 'المزامنة السحابية مفعّلة — المنتجات والإعدادات والطلبات محفوظة في Firebase.',
     syncOff: 'الوضع المحلي — أضف بيانات Firebase في الكود لتفعيل المزامنة.',
-    stPending: 'قيد الانتظار', stConfirmed: 'مؤكد', stDelivered: 'تم التوصيل', stCancelled: 'ملغى'
+    stPending: 'قيد الانتظار', stConfirmed: 'مؤكد', stDelivered: 'تم التوصيل', stCancelled: 'ملغى',
+    tabSale: 'العروض', promoEye: 'لفترة محدودة', promoTitle: 'العروض والجمعة السوداء',
+    chipAll: 'كل العروض', thBlackfriday: 'الجمعة السوداء', thWomen: 'نسائي', thMen: 'رجالي', thSeasonal: 'موسمي',
+    shopOffer: 'تسوّق العرض', endsIn: 'ينتهي خلال', dShort: 'ي', save: p => `-${p}%`,
+    quickTitle: 'عرض سريع', quickHint: 'عرض سريع', orderNow: 'اطلب الآن', orderWaNow: 'اطلب هذا المنتج عبر واتساب',
+    viewInShop: 'شاهده في المتجر', codNote: 'الدفع عند الاستلام • اطلب عبر المتجر أو واتساب',
+    waProduct: (n, s, q, p) => `مرحباً Maison de Marie Belle، أود طلب:\n• ${n} (${s}) x${q} = ${p}\nالدفع عند الاستلام`,
+    tabPromos: 'العروض', pOldPrice: 'السعر القديم قبل الخصم ($، اختياري)',
+    prTitle: 'العنوان (إنجليزي)', prTitleAr: 'العنوان (عربي، اختياري)', prSub: 'الوصف (إنجليزي)', prSubAr: 'الوصف (عربي، اختياري)',
+    prBadge: 'الشارة (مثلاً ‎-30%)', prTheme: 'الشكل', prTarget: 'الزر يفتح', prEnds: 'ينتهي في (عدّاد اختياري)',
+    prImg: 'صورة العرض (اختياري)', prActive: 'إظهار على الموقع', addPromo: 'إضافة عرض', savePromo: 'حفظ العرض',
+    prHelp: 'ملاحظة: لتظهر المنتجات في قسم "العروض"، ضع لكل منتج سعراً قديماً أعلى من سعره الحالي.',
+    hide: 'إخفاء', show: 'إظهار', noPromos: 'لا توجد عروض بعد.', confirmDelPromo: 'حذف هذا العرض؟',
+    errPromo: 'يرجى كتابة عنوان.', promoTooBig: 'حجم العروض كبير — استخدم صوراً أصغر أو روابط صور.', expired: 'منتهي'
   }
 };
 
@@ -850,16 +1115,32 @@ const I18N = {
    3) DEFAULT SAMPLE PRODUCTS (shown until you add your own)
 ================================================================= */
 const DEFAULT_PRODUCTS = [
-  ['w1','Rose Radiance Face Serum','women',38,'30ml',4.9,true,'dropper'],
-  ['w2','Velvet Silk Body Lotion','women',26,'200ml',4.8,true,'pump'],
-  ['w3','Champagne Glow Body Oil','women',32,'100ml',4.7,false,'bottle'],
-  ['w4','Cashmere Hydrating Cream','women',34,'50ml',4.8,false,'jar'],
-  ['m1','Noble Cedar Face Wash','men',18,'150ml',4.7,false,'tube'],
-  ['m2','Gentleman Beard Oil','men',22,'30ml',4.9,true,'dropper'],
-  ['m3','Bronze Daily Moisturizer','men',29,'100ml',4.8,true,'jar'],
-  ['m4','Amber Wood Body Wash','men',21,'200ml',4.6,false,'pump']
-].map(([id,name,category,price,size,rating,best,shape], i) =>
-  ({ id, name, category, price, size, rating, best, shape, image: '', createdAt: 1000 - i }));
+  ['w1','Rose Radiance Face Serum','women',38,'30ml',4.9,true,'dropper',48],
+  ['w2','Velvet Silk Body Lotion','women',26,'200ml',4.8,true,'pump',32],
+  ['w3','Champagne Glow Body Oil','women',32,'100ml',4.7,false,'bottle',0],
+  ['w4','Cashmere Hydrating Cream','women',34,'50ml',4.8,false,'jar',0],
+  ['m1','Noble Cedar Face Wash','men',18,'150ml',4.7,false,'tube',0],
+  ['m2','Gentleman Beard Oil','men',22,'30ml',4.9,true,'dropper',28],
+  ['m3','Bronze Daily Moisturizer','men',29,'100ml',4.8,true,'jar',0],
+  ['m4','Amber Wood Body Wash','men',21,'200ml',4.6,false,'pump',0]
+].map(([id,name,category,price,size,rating,best,shape,oldPrice], i) =>
+  ({ id, name, category, price, size, rating, best, shape, oldPrice, image: '', createdAt: 1000 - i }));
+
+/* Sample offers — replace them from Admin > Offers */
+const DEFAULT_PROMOS = [
+  { id: 'bf', theme: 'blackfriday', badge: 'UP TO -30%', target: 'sale', active: true, endsAt: '', image: '',
+    title: 'Black Friday Edit', titleAr: 'عروض الجمعة السوداء',
+    subtitle: 'Selected rituals at their lowest prices of the year.', subtitleAr: 'منتجات مختارة بأقل أسعار السنة.' },
+  { id: 'rose', theme: 'women', badge: 'NEW', target: 'women', active: true, endsAt: '', image: '',
+    title: 'The Rose Ritual', titleAr: 'طقوس الورد',
+    subtitle: 'Glow serums and silky lotions, made for her.', subtitleAr: 'سيرومات للإشراق ولوشنات حريرية خصيصاً لها.' },
+  { id: 'gent', theme: 'men', badge: 'GIFT IDEA', target: 'men', active: true, endsAt: '', image: '',
+    title: "The Gentleman's Set", titleAr: 'مجموعة الرجل الأنيق',
+    subtitle: 'Beard oil, face wash and daily moisturizer.', subtitleAr: 'زيت لحية، غسول وجه ومرطب يومي.' },
+  { id: 'gift', theme: 'seasonal', badge: 'GIFTING', target: 'best', active: true, endsAt: '', image: '',
+    title: 'Holiday Gifting', titleAr: 'هدايا الأعياد',
+    subtitle: 'Our most loved pieces, wrapped with care for the season.', subtitleAr: 'أكثر منتجاتنا حباً، مغلّفة بعناية لموسم الأعياد.' }
+];
 
 /* =================================================================
    4) HELPERS, STORAGE, STATE
@@ -886,6 +1167,8 @@ const state = {
   products: store.get('products', DEFAULT_PRODUCTS),
   settings: { ...CONFIG.SETTINGS, ...store.get('settings', {}) },
   cart: store.get('cart', []),
+  promos: store.get('promos', DEFAULT_PROMOS),
+  promoFilter: 'all',
   orders: [],
   filter: 'all',
   query: '',
@@ -927,6 +1210,13 @@ if (db) {
     renderProducts();
     renderCart();
     renderAdminProducts();
+  }, e => console.warn(e));
+
+  db.doc('store/promos').onSnapshot(s => {
+    state.promos = s.exists && Array.isArray(s.data().items) ? s.data().items : DEFAULT_PROMOS;
+    store.set('promos', state.promos);
+    renderPromos();
+    renderAdminPromos();
   }, e => console.warn(e));
 
   db.doc('store/settings').onSnapshot(s => {
@@ -1001,11 +1291,11 @@ function loadImg(src) {
 }
 
 // Resize + compress a photo from the device into a JPEG data URL
-async function compressImage(file) {
+async function compressImage(file, maxChars = CONFIG.MAX_IMAGE_CHARS, startSide = 1000) {
   const url = URL.createObjectURL(file);
   try {
     const img = await loadImg(url);
-    let side = 1000, quality = 0.82, out = '';
+    let side = startSide, quality = 0.82, out = '';
     for (let i = 0; i < 7; i++) {
       const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
       const w = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -1017,7 +1307,7 @@ async function compressImage(file) {
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
       out = c.toDataURL('image/jpeg', quality);
-      if (out.length <= CONFIG.MAX_IMAGE_CHARS) return out;
+      if (out.length <= maxChars) return out;
       side *= 0.8;
       quality = Math.max(0.5, quality - 0.08);
     }
@@ -1030,21 +1320,28 @@ async function compressImage(file) {
 /* =================================================================
    7) CATALOG RENDERING
 ================================================================= */
+const onSale = p => Number(p.oldPrice) > Number(p.price);
+const discountPct = p => Math.round((1 - p.price / p.oldPrice) * 100);
+const priceHtml = p => (onSale(p) ? `<s>${money(p.oldPrice)}</s>` : '') + money(p.price);
+const catTag = p => `<span class="tag ${p.category === 'men' ? 'tag-men' : 'tag-women'}">${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))}</span>`;
+
 function productCard(p) {
   return `
-    <article class="card">
+    <article class="card" data-qv="${esc(p.id)}" data-card="${esc(p.id)}">
       <div class="pic">
         <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="${esc(p.name)}" loading="lazy">
         <div class="tags">
-          <span class="tag">${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))}</span>
+          ${catTag(p)}
           ${p.best ? `<span class="tag best">${esc(tr('tabBest'))}</span>` : ''}
+          ${onSale(p) ? `<span class="tag sale">${esc(tr('save', discountPct(p)))}</span>` : ''}
         </div>
+        <span class="qv-hint">${esc(tr('quickHint'))}</span>
       </div>
       <div class="info">
         <h3 dir="auto">${esc(p.name)}</h3>
         <p class="muted">${esc(p.size)}</p>
         ${p.rating > 0 ? `<p class="stars" aria-label="Rated ${Number(p.rating)} out of 5">${'★'.repeat(Math.min(5, Math.round(p.rating)))} <span class="muted">${Number(p.rating).toFixed(1)}</span></p>` : ''}
-        <p class="price">${money(p.price)}</p>
+        <p class="price">${priceHtml(p)}</p>
         <button class="btn btn-line btn-block" data-add="${esc(p.id)}">${esc(tr('addToCart'))}</button>
       </div>
     </article>`;
@@ -1055,7 +1352,8 @@ function renderProducts() {
   const menWords = ['men', 'man', 'رجالي', 'رجال', I18N.ar.tabMen];
   const womenWords = ['women', 'woman', 'نسائي', 'نساء', I18N.ar.tabWomen];
   const list = state.products.filter(p => {
-    const inTab = state.filter === 'all' || (state.filter === 'best' ? p.best : p.category === state.filter);
+    const inTab = state.filter === 'all' ||
+      (state.filter === 'best' ? p.best : state.filter === 'sale' ? onSale(p) : p.category === state.filter);
     if (!inTab) return false;
     if (!q) return true;
     if (menWords.includes(q)) return p.category === 'men';
@@ -1080,10 +1378,10 @@ function renderMarquee() {
   let base = items;
   while (base.length < 8) base = base.concat(items);
   const cell = p => `
-    <button type="button" class="mq-item" data-goto="${esc(p.id)}">
+    <button type="button" class="mq-item" data-qv="${esc(p.id)}">
       <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="" loading="lazy">
       <span class="mq-name" dir="auto">${esc(p.name)}</span>
-      <span class="mq-price">${money(p.price)}</span>
+      <span class="mq-price">${priceHtml(p)}</span>
     </button>`;
   const row = base.map(cell).join('');
   const track = $('#mqTrack');
@@ -1097,15 +1395,193 @@ function renderHeroArt() {
     .filter(p => !seen.has(p.id) && seen.add(p.id))
     .slice(0, 3);
   $('#heroArt').innerHTML = list.map((p, i) =>
-    `<img class="a${i + 1}" src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="">`).join('') +
+    `<img class="a${i + 1}" src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" data-qv="${esc(p.id)}" alt="${esc(p.name)}">`).join('') +
     '<span class="spark s1"></span><span class="spark s2"></span>';
 }
 
 function setFilter(f, clearSearch = true) {
   state.filter = f;
+  document.body.dataset.shop = (f === 'women' || f === 'men') ? f : '';
   if (clearSearch) { state.query = ''; $('#search').value = ''; }
   $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.filter === f));
   renderProducts();
+}
+
+/* =================================================================
+   7b) OFFERS & BLACK FRIDAY
+================================================================= */
+const PROMO_THEMES = ['blackfriday', 'women', 'men', 'seasonal'];
+const themeLabel = t => tr('th' + t.charAt(0).toUpperCase() + t.slice(1));
+const promoText = (p, key) => (state.lang === 'ar' && p[key + 'Ar']) ? p[key + 'Ar'] : (p[key] || p[key + 'Ar'] || '');
+const promoEnd = p => p.endsAt ? new Date(p.endsAt).getTime() : 0;
+const promoLive = p => p.active !== false && (!promoEnd(p) || promoEnd(p) > Date.now());
+let promoTimer = null, promoAuto = null, promoIndex = 0, promoPausedUntil = 0;
+
+function renderPromos() {
+  const live = state.promos.filter(promoLive);
+  const section = $('#promos');
+  section.hidden = !live.length;
+  if (!live.length) return;
+
+  const themes = PROMO_THEMES.filter(t => live.some(p => p.theme === t));
+  if (state.promoFilter !== 'all' && !themes.includes(state.promoFilter)) state.promoFilter = 'all';
+  $('#promoChips').innerHTML = themes.length > 1
+    ? [['all', tr('chipAll')], ...themes.map(t => [t, themeLabel(t)])]
+        .map(([v, l]) => `<button type="button" class="tab ${state.promoFilter === v ? 'active' : ''}" data-promo-filter="${v}">${esc(l)}</button>`).join('')
+    : '';
+
+  const list = live.filter(p => state.promoFilter === 'all' || p.theme === state.promoFilter);
+  const deco = { blackfriday: 'BF', women: 'W', men: 'M', seasonal: '✦' };
+  $('#promoTrack').innerHTML = list.map(p => {
+    const theme = PROMO_THEMES.includes(p.theme) ? p.theme : 'seasonal';
+    const img = isImageValue(p.image) ? `<div class="promo-img"><img src="${esc(p.image)}" alt="" loading="lazy"></div>` : '';
+    return `
+      <article class="promo t-${theme} ${img ? '' : 'no-img'}">
+        ${img ? '' : `<span class="promo-deco" aria-hidden="true">${deco[theme]}</span>`}
+        <div class="promo-text">
+          ${p.badge ? `<span class="promo-badge" dir="auto">${esc(p.badge)}</span>` : ''}
+          <h3 dir="auto">${esc(promoText(p, 'title'))}</h3>
+          ${promoText(p, 'subtitle') ? `<p dir="auto">${esc(promoText(p, 'subtitle'))}</p>` : ''}
+          ${promoEnd(p) ? `<div class="promo-timer" data-ends="${promoEnd(p)}"></div>` : ''}
+          <a href="#products" class="btn" data-filter="${esc(p.target || 'sale')}">${esc(tr('shopOffer'))}</a>
+        </div>
+        ${img}
+      </article>`;
+  }).join('');
+  $('#promoDots').innerHTML = list.length > 1
+    ? list.map((_, i) => `<button type="button" data-promo-dot="${i}" aria-label="Offer ${i + 1}"></button>`).join('')
+    : '';
+  $$('.promo-arrow').forEach(a => { a.hidden = list.length < 2; });
+  promoIndex = 0;
+  $('#promoTrack').scrollTo({ left: 0 });
+  updatePromoDots();
+  tickTimers();
+  clearInterval(promoTimer);
+  promoTimer = setInterval(tickTimers, 1000);
+  clearInterval(promoAuto);
+  if (list.length > 1) promoAuto = setInterval(() => {
+    if (Date.now() < promoPausedUntil || state.view !== 'home' || document.hidden) return;
+    goPromo((promoIndex + 1) % list.length);
+  }, 6000);
+}
+
+function tickTimers() {
+  const pad = n => String(n).padStart(2, '0');
+  $$('[data-ends]').forEach(el => {
+    let s = Math.max(0, Math.floor((Number(el.dataset.ends) - Date.now()) / 1000));
+    if (!s) { el.textContent = tr('expired'); return; }
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    el.innerHTML = `<span>${esc(tr('endsIn'))}</span>` + (d ? `<b>${d}${esc(tr('dShort'))}</b>` : '') +
+      `<b>${pad(h)}</b>:<b>${pad(m)}</b>:<b>${pad(s)}</b>`;
+  });
+}
+
+function goPromo(i) {
+  const track = $('#promoTrack');
+  const cards = track.children;
+  if (!cards.length) return;
+  promoIndex = Math.max(0, Math.min(cards.length - 1, i));
+  const c = cards[promoIndex].getBoundingClientRect(), t = track.getBoundingClientRect();
+  track.scrollBy({ left: (c.left + c.width / 2) - (t.left + t.width / 2), behavior: 'smooth' });
+  updatePromoDots();
+}
+function updatePromoDots() {
+  $$('#promoDots button').forEach((b, i) => b.classList.toggle('on', i === promoIndex));
+}
+$('#promoTrack').addEventListener('scroll', () => {
+  const track = $('#promoTrack');
+  const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+  let best = 0, dist = Infinity;
+  [...track.children].forEach((c, i) => {
+    const r = c.getBoundingClientRect();
+    const d = Math.abs(r.left + r.width / 2 - mid);
+    if (d < dist) { dist = d; best = i; }
+  });
+  if (best !== promoIndex) { promoIndex = best; updatePromoDots(); }
+}, { passive: true });
+['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
+  $('#promoTrack').addEventListener(ev, () => { promoPausedUntil = Date.now() + 9000; }, { passive: true }));
+
+/* =================================================================
+   7c) QUICK VIEW + DIRECT ORDER
+================================================================= */
+let qvId = null, qvQty = 1;
+
+function openQuick(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  qvId = id; qvQty = 1;
+  renderQuick();
+  openPanel('quick');
+}
+
+function renderQuick() {
+  const p = state.products.find(x => x.id === qvId);
+  if (!p) return;
+  $('#qvBody').innerHTML = `
+    <div class="qv-img">
+      <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="${esc(p.name)}">
+      <div class="tags">${catTag(p)}${p.best ? `<span class="tag best">${esc(tr('tabBest'))}</span>` : ''}${onSale(p) ? `<span class="tag sale">${esc(tr('save', discountPct(p)))}</span>` : ''}</div>
+    </div>
+    <div class="qv-info">
+      <p class="eyebrow">Maison de Marie Belle</p>
+      <h3 dir="auto">${esc(p.name)}</h3>
+      <p class="muted">${esc(p.size)}</p>
+      ${p.rating > 0 ? `<p class="stars">${'★'.repeat(Math.min(5, Math.round(p.rating)))} <span class="muted">${Number(p.rating).toFixed(1)}</span></p>` : ''}
+      <p class="price">${priceHtml(p)}</p>
+      <div class="qv-qty">
+        <span class="qty">
+          <button type="button" data-qv-qty="-1" aria-label="Decrease quantity">−</button>
+          <span id="qvQty">${qvQty}</span>
+          <button type="button" data-qv-qty="1" aria-label="Increase quantity">+</button>
+        </span>
+        <b id="qvTotal">${money(p.price * qvQty)}</b>
+      </div>
+      <div class="stack">
+        <button type="button" class="btn btn-solid btn-block" data-qv-order>${esc(tr('orderNow'))}</button>
+        <button type="button" class="btn btn-line btn-block" data-qv-add>${esc(tr('addToCart'))}</button>
+        <a class="btn btn-wa btn-block" id="qvWa" target="_blank" rel="noopener">${esc(tr('orderWaNow'))}</a>
+      </div>
+      <p class="qv-note">${esc(tr('codNote'))}</p>
+      <button type="button" class="link" data-qv-shop style="align-self:flex-start">${esc(tr('viewInShop'))} →</button>
+    </div>`;
+  updateQuickWa();
+}
+
+function updateQuickWa() {
+  const p = state.products.find(x => x.id === qvId);
+  if (!p) return;
+  $('#qvQty').textContent = qvQty;
+  $('#qvTotal').textContent = money(p.price * qvQty);
+  $('#qvWa').href = waLink(tr('waProduct', p.name, p.size, qvQty, money(p.price * qvQty)));
+}
+
+function goToCheckout() {
+  closePanels();
+  if (location.hash === '#cart') route(); else location.hash = '#cart';
+  setTimeout(() => {
+    const box = $('#checkout');
+    if (!box || box.hidden) return;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+    if (window.matchMedia('(min-width: 861px)').matches) $('#orderForm').elements.name.focus({ preventScroll: true });
+  }, 380);
+}
+
+function showInBoutique(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  closePanels();
+  setFilter(p.category);
+  location.hash = '#products';
+  setTimeout(() => {
+    const card = $(`#grid [data-card="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  }, 380);
 }
 
 /* =================================================================
@@ -1365,6 +1841,7 @@ function renderAdmin() {
   if (!unlocked) return;
   $('#syncNote').textContent = db ? tr('syncOn') : tr('syncOff');
   renderAdminProducts();
+  renderAdminPromos();
   renderOrders();
   const f = $('#settingsForm');
   if (!f.contains(document.activeElement)) {
@@ -1377,7 +1854,7 @@ function renderAdminProducts() {
   $('#adminProducts').innerHTML = state.products.map(p => `
     <div class="admin-item">
       <img src="${esc(imageOf(p))}" data-pid="${esc(p.id)}" alt="">
-      <span class="grow" dir="auto"><b>${esc(p.name)}</b><br>${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))} • ${esc(p.size)} • ${money(p.price)}${p.best ? ' • ★' : ''}</span>
+      <span class="grow" dir="auto"><b>${esc(p.name)}</b><br>${esc(p.category === 'men' ? tr('tabMen') : tr('tabWomen'))} • ${esc(p.size)} • ${money(p.price)}${onSale(p) ? ` <s>${money(p.oldPrice)}</s>` : ''}${p.best ? ' • ★' : ''}</span>
       <span class="acts">
         <button class="btn btn-line btn-sm" data-edit="${esc(p.id)}">${esc(tr('edit'))}</button>
         <button class="btn btn-line btn-sm" data-delete="${esc(p.id)}">${esc(tr('del'))}</button>
@@ -1510,6 +1987,7 @@ $('#productForm').addEventListener('submit', async e => {
     rating: Math.min(5, Math.max(0, Number(el.rating.value) || 0)),
     image: el.image.value.trim(),
     best: el.best.checked,
+    oldPrice: Number(el.oldPrice.value) > Number(el.price.value) ? Number(el.oldPrice.value) : 0,
     shape: old?.shape || 'bottle',
     createdAt: old?.createdAt || Date.now()
   };
@@ -1546,6 +2024,7 @@ $('#adminProducts').addEventListener('click', async e => {
     if (!p) return;
     const el = $('#productForm').elements;
     ['id', 'name', 'category', 'price', 'size', 'rating'].forEach(k => { el[k].value = p[k] ?? ''; });
+    el.oldPrice.value = onSale(p) ? p.oldPrice : '';
     el.best.checked = !!p.best;
     setImage(isImageValue(p.image) ? p.image : '');
     $('#saveProduct').textContent = tr('saveChanges');
@@ -1569,6 +2048,142 @@ $('#adminProducts').addEventListener('click', async e => {
       console.warn(ex);
       toast(tr('saveFailed'));
     }
+  }
+});
+
+/* ---------- Offers (admin) ---------- */
+const PROMO_MAX_IMAGE = 160000;   // each uploaded banner ~120 KB, all offers share one 1 MB document
+const themeColor = { blackfriday: '#14110F', women: '#EBC8C3', men: '#241E1A', seasonal: '#C5A073' };
+
+function toLocalInput(v) {
+  if (!v) return '';
+  const d = new Date(v);
+  if (isNaN(d)) return '';
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function setPromoImage(val) {
+  const f = $('#promoForm');
+  f.elements.image.value = val || '';
+  $('#promoPreview').src = val || illustration({ category: 'women', shape: 'jar' });
+  $('#promoUrl').value = /^https?:\/\//i.test(val || '') ? val : '';
+  $('#promoClear').hidden = !val;
+}
+
+function resetPromoForm() {
+  const f = $('#promoForm');
+  f.reset();
+  f.elements.id.value = '';
+  setPromoImage('');
+  $('#savePromo').textContent = tr('addPromo');
+  $('#cancelPromo').hidden = true;
+}
+
+function renderAdminPromos() {
+  if (!unlocked) return;
+  $('#adminPromos').innerHTML = state.promos.map(p => {
+    const expired = promoEnd(p) && promoEnd(p) <= Date.now();
+    return `
+    <div class="admin-item promo-admin ${promoLive(p) ? '' : 'off'}">
+      <img src="${esc(isImageValue(p.image) ? p.image : illustration({ category: p.theme === 'men' ? 'men' : 'women', shape: 'jar' }))}" alt="">
+      <span class="grow" dir="auto">
+        <b>${esc(promoText(p, 'title'))}</b> ${p.badge ? `• ${esc(p.badge)}` : ''}<br>
+        <span class="sw" style="background:${themeColor[p.theme] || '#C5A073'}"></span>${esc(themeLabel(p.theme || 'seasonal'))}
+        ${promoEnd(p) ? ` • ${esc(expired ? tr('expired') : new Date(promoEnd(p)).toLocaleString(state.lang === 'ar' ? 'ar-LB' : 'en-GB'))}` : ''}
+      </span>
+      <span class="acts">
+        <button class="btn btn-line btn-sm" data-promo-toggle="${esc(p.id)}">${esc(p.active === false ? tr('show') : tr('hide'))}</button>
+        <button class="btn btn-line btn-sm" data-promo-edit="${esc(p.id)}">${esc(tr('edit'))}</button>
+        <button class="btn btn-line btn-sm" data-promo-del="${esc(p.id)}">${esc(tr('del'))}</button>
+      </span>
+    </div>`;
+  }).join('') || `<p class="empty">${esc(tr('noPromos'))}</p>`;
+}
+
+async function savePromos(next) {
+  if (JSON.stringify(next).length > 950000) { toast(tr('promoTooBig')); return false; }
+  try {
+    if (db) await db.doc('store/promos').set({ items: next });
+    else if (!store.set('promos', next)) { toast(tr('localFull')); return false; }
+    state.promos = next;
+    renderPromos();
+    renderAdminPromos();
+    return true;
+  } catch (ex) {
+    console.warn(ex);
+    toast(tr('saveFailed'));
+    return false;
+  }
+}
+
+$('#promoPick').addEventListener('click', () => $('#promoFile').click());
+$('#promoFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  toast(tr('imgProcessing'));
+  let data;
+  try { data = await compressImage(file, PROMO_MAX_IMAGE, 900); } catch { return toast(tr('errImage')); }
+  if (!data) return toast(tr('imgTooBig'));
+  setPromoImage(data);
+  toast(tr('imgReady'));
+});
+$('#promoUrl').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  const f = $('#promoForm');
+  if (/^https?:\/\/\S+$/i.test(v)) { f.elements.image.value = v; $('#promoPreview').src = v; $('#promoClear').hidden = false; }
+  else if (!v && /^https?:/i.test(f.elements.image.value)) setPromoImage('');
+});
+$('#promoClear').addEventListener('click', () => setPromoImage(''));
+$('#cancelPromo').addEventListener('click', resetPromoForm);
+
+$('#promoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const el = e.target.elements;
+  const id = el.id.value || uid();
+  const promo = {
+    id,
+    title: el.title.value.trim(), titleAr: el.titleAr.value.trim(),
+    subtitle: el.subtitle.value.trim(), subtitleAr: el.subtitleAr.value.trim(),
+    badge: el.badge.value.trim(), theme: el.theme.value, target: el.target.value,
+    endsAt: el.endsAt.value ? new Date(el.endsAt.value).toISOString() : '',
+    image: el.image.value.trim(), active: el.active.checked
+  };
+  if (!promo.title && !promo.titleAr) return toast(tr('errPromo'));
+  const exists = state.promos.some(p => p.id === id);
+  const next = exists ? state.promos.map(p => p.id === id ? promo : p) : [promo, ...state.promos];
+  const btn = $('#savePromo');
+  btn.disabled = true;
+  if (await savePromos(next)) { resetPromoForm(); toast(tr('saved')); }
+  btn.disabled = false;
+});
+
+$('#adminPromos').addEventListener('click', async e => {
+  const tog = e.target.closest('[data-promo-toggle]');
+  const ed = e.target.closest('[data-promo-edit]');
+  const del = e.target.closest('[data-promo-del]');
+  if (tog) {
+    const id = tog.dataset.promoToggle;
+    await savePromos(state.promos.map(p => p.id === id ? { ...p, active: p.active === false } : p));
+  }
+  if (ed) {
+    const p = state.promos.find(x => x.id === ed.dataset.promoEdit);
+    if (!p) return;
+    const el = $('#promoForm').elements;
+    ['id', 'title', 'titleAr', 'subtitle', 'subtitleAr', 'badge'].forEach(k => { el[k].value = p[k] || ''; });
+    el.theme.value = PROMO_THEMES.includes(p.theme) ? p.theme : 'seasonal';
+    el.target.value = p.target || 'sale';
+    el.endsAt.value = toLocalInput(p.endsAt);
+    el.active.checked = p.active !== false;
+    setPromoImage(isImageValue(p.image) ? p.image : '');
+    $('#savePromo').textContent = tr('savePromo');
+    $('#cancelPromo').hidden = false;
+    $('#promoForm').scrollIntoView({ behavior: 'smooth' });
+  }
+  if (del && confirm(tr('confirmDelPromo'))) {
+    const id = del.dataset.promoDel;
+    if (await savePromos(state.promos.filter(p => p.id !== id))) { resetPromoForm(); toast(tr('deleted')); }
   }
 });
 
@@ -1653,6 +2268,7 @@ function applyLang() {
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
   $$('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
   $('#saveProduct').textContent = tr($('#productForm').elements.id.value ? 'saveChanges' : 'addProduct');
+  $('#savePromo').textContent = tr($('#promoForm').elements.id.value ? 'savePromo' : 'addPromo');
   renderAll();
 }
 
@@ -1686,17 +2302,33 @@ document.addEventListener('click', e => {
   const filter = e.target.closest('[data-filter]');
   if (filter) setFilter(filter.dataset.filter);
 
-  const go = e.target.closest('[data-goto]');
-  if (go) {
-    const p = state.products.find(x => x.id === go.dataset.goto);
-    if (p) {
-      setFilter('all');
-      state.query = p.name;
-      $('#search').value = p.name;
-      renderProducts();
-      location.hash = '#products';
-    }
+  /* Offers */
+  const pf = e.target.closest('[data-promo-filter]');
+  if (pf) { state.promoFilter = pf.dataset.promoFilter; renderPromos(); return; }
+  const dot = e.target.closest('[data-promo-dot]');
+  if (dot) { promoPausedUntil = Date.now() + 9000; goPromo(Number(dot.dataset.promoDot)); return; }
+  const step = e.target.closest('[data-promo-step]');
+  if (step) {
+    promoPausedUntil = Date.now() + 9000;
+    const n = $('#promoTrack').children.length;
+    goPromo((promoIndex + Number(step.dataset.promoStep) + n) % n);
+    return;
   }
+
+  /* Quick view */
+  const qvStep = e.target.closest('[data-qv-qty]');
+  if (qvStep) { qvQty = Math.max(1, Math.min(99, qvQty + Number(qvStep.dataset.qvQty))); updateQuickWa(); return; }
+  if (e.target.closest('[data-qv-add]')) {
+    changeQty(qvId, qvQty);
+    $$('[data-cart-count]').forEach(bump);
+    toast(tr('added'));
+    closePanels();
+    return;
+  }
+  if (e.target.closest('[data-qv-order]')) { changeQty(qvId, qvQty); goToCheckout(); return; }
+  if (e.target.closest('[data-qv-shop]')) { showInBoutique(qvId); return; }
+  const qv = e.target.closest('[data-qv]');
+  if (qv && !e.target.closest('[data-add]')) { openQuick(qv.dataset.qv); return; }
 
   const add = e.target.closest('[data-add]');
   if (add) {
@@ -1728,7 +2360,9 @@ function observeReveals() {
    13) START
 ================================================================= */
 function renderAll() {
+  renderPromos();
   renderProducts();
+  if (qvId && $('#quick').classList.contains('open')) renderQuick();
   renderCart();
   renderContact();
   renderAdmin();
@@ -1736,6 +2370,21 @@ function renderAll() {
 }
 $('#year').textContent = new Date().getFullYear();
 setImage('');
+resetPromoForm();
+
+// Use favicon.png / favicon.jpg from the site folder if you uploaded one; otherwise keep the MB emblem
+(function useCustomFavicon(list) {
+  if (!list.length) return;
+  const img = new Image();
+  img.onload = () => {
+    const link = $('#favicon');
+    link.removeAttribute('type');
+    link.href = list[0];
+    $('#touchIcon').href = list[0];
+  };
+  img.onerror = () => useCustomFavicon(list.slice(1));
+  img.src = list[0];
+})(['favicon.png', 'favicon.jpg']);
 applyLang();
 route();
 observeReveals();
