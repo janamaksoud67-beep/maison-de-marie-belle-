@@ -22,8 +22,10 @@
   --espresso:#2B2118; --brown:#6E5B4B;
   --ok:#2E6F40; --warn:#9A5B13; --err:#B3402F;
   --line:rgba(146,107,67,.22);
-  --blush:#F7E6E4; --blush2:#EBC8C3; --rose:#9E5E56; --rose-ink:#4A2B27;
-  --noir:#14110F; --noir2:#241E1A;
+  /* Women = Velvet Bloom (burgundy) */
+  --blush:#F6E8EC; --blush2:#E4C3CE; --rose:#6B1D3A; --rose-ink:#3B0D20;
+  /* Men = Midnight Elite (black + silver) */
+  --noir:#0E0D0D; --noir2:#1C1A1B; --silver:#C6C8CE;
   --shadow:0 18px 45px rgba(43,33,24,.10);
   --serif:'Cormorant Garamond','Cairo',Georgia,serif;
   --caps:'Cinzel','Cairo',Georgia,serif;
@@ -118,10 +120,10 @@ html[dir="rtl"] .topnav a,html[dir="rtl"] .topnav button{letter-spacing:0;font-s
 .hero-tag::before{content:"";width:38px;height:1px;background:var(--gold)}
 html[dir="rtl"] .hero-tag{font-style:normal}
 html[dir="rtl"] .hero h1{text-align:right}
-.ctas .btn-women{background:var(--rose);border-color:var(--rose);color:#fff}
+.ctas .btn-women{background:linear-gradient(135deg,#8C2D52,#5A1630);border-color:#5A1630;color:#fff}
 .ctas .btn-women:hover{background:var(--rose-ink);border-color:var(--rose-ink)}
-.ctas .btn-men{background:var(--noir);border-color:var(--noir);color:var(--gold)}
-.ctas .btn-men:hover{background:var(--noir2);border-color:var(--gold);color:#fff}
+.ctas .btn-men{background:var(--noir);border-color:var(--silver);color:var(--silver)}
+.ctas .btn-men:hover{background:var(--silver);border-color:var(--silver);color:var(--noir)}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 .hero-text p{max-width:520px;margin-bottom:30px;color:var(--brown)}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
@@ -157,12 +159,12 @@ html[dir="rtl"] .hero h1{text-align:right}
 .coll{position:relative;min-height:330px;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:start;overflow:hidden;border:1px solid var(--line)}
 .coll.in{transition:transform .4s,box-shadow .4s}
 .coll:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.coll-her{background:radial-gradient(ellipse at 85% 10%,#fff 0,transparent 45%),linear-gradient(150deg,var(--blush),var(--blush2));color:var(--rose-ink);border-color:rgba(158,94,86,.28)}
-.coll-her .big{color:var(--rose);opacity:.18}
-.coll-her em{border-color:var(--rose);color:var(--rose)}
-.coll-him{background:radial-gradient(ellipse at 85% 10%,rgba(197,160,115,.18),transparent 50%),linear-gradient(150deg,var(--noir2),var(--noir));color:#F0E8DD;border-color:rgba(197,160,115,.3)}
-.coll-him .big{color:var(--gold);opacity:.16}
-.coll-him em{color:var(--gold)}
+.coll-her{background:radial-gradient(ellipse at 85% 10%,rgba(255,255,255,.18),transparent 45%),linear-gradient(150deg,#7D2646,#42102A);color:#F8E9ED;border-color:rgba(197,160,115,.35)}
+.coll-her .big{color:#E9C9A0;opacity:.2}
+.coll-her em{border-color:var(--gold);color:#EBCFA6}
+.coll-him{background:radial-gradient(ellipse at 85% 10%,rgba(198,200,206,.14),transparent 50%),linear-gradient(150deg,#232122,#0B0A0A);color:#ECECEF;border-color:rgba(198,200,206,.28)}
+.coll-him .big{color:var(--silver);opacity:.16}
+.coll-him em{color:var(--silver);border-color:var(--silver)}
 .coll::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);transition:left .9s ease}
 .coll:hover::after{left:120%}
 .coll .big{position:absolute;inset-inline-end:20px;top:0;font-family:'Cinzel',Georgia,serif;font-size:8.5rem;opacity:.12;transition:transform .8s}
@@ -345,23 +347,24 @@ html[dir="rtl"] .promo-badge{letter-spacing:0;font-size:.8rem}
 .promo .btn{margin-top:auto;align-self:stretch;text-align:center;background:var(--pa);border-color:var(--pa);color:var(--pa-ink)}
 .promo .btn:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
 
-/* Themes: only accents change, the card stays cream/espresso/blush/noir below the photo */
+/* Themes: only accents change, the card stays cream/espresso/burgundy/noir below the photo */
 .promo.t-blackfriday{--pa:var(--gold);--pa-ink:var(--noir);--ink:#F6E3BF;--sub:#D9C8AE;border-color:rgba(197,160,115,.4)}
 .promo.t-blackfriday{background:linear-gradient(180deg,#1D1814,#14110F)}
 .t-blackfriday .promo-timer b{background:rgba(197,160,115,.16);color:#F6E3BF}
 .t-blackfriday .btn:hover{background:#F6E3BF;border-color:#F6E3BF;color:var(--noir)}
 .t-blackfriday .promo-img.art{background:radial-gradient(circle at 30% 25%,rgba(197,160,115,.35),transparent 55%),linear-gradient(140deg,#241E1A,#0B0908)}
-.promo.t-women{--pa:var(--rose);--ink:var(--rose-ink);--sub:#7A5650;border-color:rgba(158,94,86,.3)}
-.promo.t-women{background:#FFF8F6}
+.promo.t-women{--pa:var(--rose);--ink:var(--rose-ink);--sub:#7A4A5A;border-color:rgba(107,29,58,.3)}
+.promo.t-women{background:#FFF8FA}
 .t-women .promo-timer b{background:var(--blush)}
 .t-women .promo-img{background:var(--blush)}
 .t-women .promo-img.art{background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(140deg,var(--blush),var(--blush2))}
 .t-women .promo-img.art .art-mark{color:var(--rose)}
 .t-women .btn:hover{background:var(--rose-ink);border-color:var(--rose-ink)}
-.promo.t-men{--pa:var(--gold);--pa-ink:var(--noir);--ink:#F0E8DD;--sub:#CDBFAC;border-color:rgba(197,160,115,.35);background:linear-gradient(180deg,var(--noir2),var(--noir))}
-.t-men .promo-timer b{background:rgba(197,160,115,.14);color:#F0E8DD}
-.t-men .btn:hover{background:#F6E3BF;border-color:#F6E3BF;color:var(--noir)}
-.t-men .promo-img.art{background:radial-gradient(circle at 30% 25%,rgba(197,160,115,.28),transparent 55%),linear-gradient(140deg,var(--noir2),var(--noir))}
+.promo.t-men{--pa:var(--silver);--pa-ink:var(--noir);--ink:#ECECEF;--sub:#B9BBC1;border-color:rgba(198,200,206,.3);background:linear-gradient(180deg,var(--noir2),var(--noir))}
+.t-men .promo-timer b{background:rgba(198,200,206,.14);color:#ECECEF}
+.t-men .btn:hover{background:#fff;border-color:#fff;color:var(--noir)}
+.t-men .promo-img.art{background:radial-gradient(circle at 30% 25%,rgba(198,200,206,.25),transparent 55%),linear-gradient(140deg,#232122,var(--noir))}
+.t-men .promo-img.art .art-mark{color:var(--silver)}
 .promo.t-seasonal{--pa:var(--bronze);background:#FFFDF9}
 .t-seasonal .promo-img.art .art-mark{color:var(--bronze)}
 .promo-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
@@ -373,28 +376,28 @@ html[dir="rtl"] .promo-badge{letter-spacing:0;font-size:.8rem}
 .promo-arrow.next{inset-inline-end:-20px}
 html[dir="rtl"] .promo-arrow span{display:inline-block;transform:scaleX(-1)}
 
-/* ========== SHOP THEMES (Women blush / Men noir) ========== */
+/* ========== SHOP THEMES (Women burgundy / Men black + silver) ========== */
 #productsSection{transition:background .5s ease,color .5s ease}
-.tag-women{background:var(--blush)!important;color:var(--rose)!important;border-color:rgba(158,94,86,.3)!important}
-.tag-men{background:var(--noir)!important;color:var(--gold)!important;border-color:var(--noir)!important}
+.tag-women{background:var(--blush)!important;color:var(--rose)!important;border-color:rgba(107,29,58,.3)!important}
+.tag-men{background:var(--noir)!important;color:var(--silver)!important;border-color:var(--noir)!important}
 .tag.sale{background:#B3402F;color:#fff;border-color:#B3402F}
 .price s{font-size:1.05rem;color:var(--brown);opacity:.7;margin-inline-end:6px;font-weight:500}
-body[data-shop="women"] #productsSection{background:linear-gradient(180deg,var(--blush),#F2DAD6)}
-body[data-shop="women"] #productsSection .tab.active{background:var(--rose);border-color:var(--rose)}
+body[data-shop="women"] #productsSection{background:linear-gradient(180deg,var(--blush),#E8C7D1)}
+body[data-shop="women"] #productsSection .tab.active{background:var(--rose);border-color:var(--rose);color:#fff}
 body[data-shop="women"] #productsSection .eyebrow,body[data-shop="women"] #productsSection .price{color:var(--rose)}
-body[data-shop="women"] #productsSection .card{border-color:rgba(158,94,86,.22)}
+body[data-shop="women"] #productsSection .card{border-color:rgba(107,29,58,.22)}
 body[data-shop="women"] #productsSection .btn-line{border-color:var(--rose)}
-body[data-shop="women"] #productsSection .btn-line:hover{background:var(--rose);color:#fff}
-body[data-shop="men"] #productsSection{background:linear-gradient(180deg,var(--noir),#1B1613);color:#F0E8DD}
-body[data-shop="men"] #productsSection .title h2{color:#F6EEE2}
-body[data-shop="men"] #productsSection .eyebrow,body[data-shop="men"] #productsSection .price,body[data-shop="men"] #productsSection .stars{color:var(--gold)}
-body[data-shop="men"] #productsSection .tab{background:var(--noir2);color:#E6DACA;border-color:rgba(197,160,115,.25)}
-body[data-shop="men"] #productsSection .tab.active{background:var(--gold);color:var(--noir);border-color:var(--gold)}
-body[data-shop="men"] #productsSection .search input{background:var(--noir2);color:#F0E8DD;border-color:rgba(197,160,115,.3)}
-body[data-shop="men"] #productsSection .card{background:var(--noir2);border-color:rgba(197,160,115,.2)}
-body[data-shop="men"] #productsSection .muted,body[data-shop="men"] #productsSection .empty,body[data-shop="men"] #productsSection .price s{color:#BFAF9C}
-body[data-shop="men"] #productsSection .btn-line{color:#F0E8DD;border-color:var(--gold)}
-body[data-shop="men"] #productsSection .btn-line:hover,body[data-shop="men"] #productsSection .btn.added{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+body[data-shop="women"] #productsSection .btn-line:hover,body[data-shop="women"] #productsSection .btn.added{background:var(--rose);border-color:var(--rose);color:#fff}
+body[data-shop="men"] #productsSection{background:linear-gradient(180deg,var(--noir),#1A1819);color:#ECECEF}
+body[data-shop="men"] #productsSection .title h2{color:#F4F4F6}
+body[data-shop="men"] #productsSection .eyebrow,body[data-shop="men"] #productsSection .price,body[data-shop="men"] #productsSection .stars{color:var(--silver)}
+body[data-shop="men"] #productsSection .tab{background:var(--noir2);color:#E3E4E8;border-color:rgba(198,200,206,.25)}
+body[data-shop="men"] #productsSection .tab.active{background:var(--silver);color:var(--noir);border-color:var(--silver)}
+body[data-shop="men"] #productsSection .search input{background:var(--noir2);color:#ECECEF;border-color:rgba(198,200,206,.3)}
+body[data-shop="men"] #productsSection .card{background:var(--noir2);border-color:rgba(198,200,206,.2)}
+body[data-shop="men"] #productsSection .muted,body[data-shop="men"] #productsSection .empty,body[data-shop="men"] #productsSection .price s{color:#A9ABB2}
+body[data-shop="men"] #productsSection .btn-line{color:#ECECEF;border-color:var(--silver)}
+body[data-shop="men"] #productsSection .btn-line:hover,body[data-shop="men"] #productsSection .btn.added{background:var(--silver);color:var(--noir);border-color:var(--silver)}
 
 /* clickable products */
 [data-qv]{cursor:pointer}
@@ -662,7 +665,7 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
       <div class="title"><p class="eyebrow" data-i18n="contactEye"></p><h2 data-i18n="contactTitle"></h2></div>
       <div class="contact-grid">
         <a class="c-card c-wa" data-wa target="_blank" rel="noopener">
-          <span class="c-ic"><svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.1c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg></span>
+          <span class="c-ic"><svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg></span>
           <h3 data-i18n="cWaT"></h3><p data-i18n="cWaD"></p><em data-i18n="chatWa"></em>
         </a>
         <a class="c-card" id="phoneLink">
@@ -744,7 +747,7 @@ html[dir="rtl"] .pic .qv-hint{letter-spacing:0;font-size:.8rem}
 </nav>
 
 <a class="float-wa" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.1c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg>
+  <svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.800 22.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1 1-3.800-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100c-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500c.2.2 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.9.700-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
 
 <div class="overlay" id="overlay"></div>
@@ -1269,8 +1272,9 @@ async function seedIfNeeded() {
 ================================================================= */
 function illustration(p) {
   const men = p.category === 'men';
-  const [bg1, bg2, body, cap] = men ? ['#EDE3D5','#CDB79B','#3B2C20','#C5A073'] : ['#FFF9F2','#EAD6BE','#D9BC98','#926B43'];
-  const ink = men ? '#F0E8DD' : '#2B2118';
+  // Women = Velvet Bloom (burgundy + gold cap) / Men = Midnight Elite (black + silver cap)
+  const [bg1, bg2, body, cap] = men ? ['#E9E9EC','#B9BBC2','#161515','#C6C8CE'] : ['#FBF1F3','#E7C6D0','#7A2548','#C5A073'];
+  const ink = men ? '#E7E8EB' : '#F6E3BF';
   const shapes = {
     dropper: `<rect x="172" y="70" width="56" height="60" rx="26" fill="${cap}"/><rect x="164" y="126" width="72" height="34" fill="${cap}"/><rect x="132" y="158" width="136" height="180" rx="24" fill="${body}"/>`,
     pump:    `<path d="M170 62h66v16h-26v34h-20V78h-20z" fill="${cap}"/><rect x="170" y="108" width="60" height="30" fill="${cap}"/><rect x="134" y="136" width="132" height="204" rx="28" fill="${body}"/>`,
@@ -2132,7 +2136,7 @@ $('#adminProducts').addEventListener('click', async e => {
 
 /* ---------- Offers (admin) ---------- */
 const PROMO_MAX_IMAGE = 160000;   // each uploaded banner ~120 KB, all offers share one 1 MB document
-const themeColor = { blackfriday: '#14110F', women: '#EBC8C3', men: '#241E1A', seasonal: '#C5A073' };
+const themeColor = { blackfriday: '#14110F', women: '#6B1D3A', men: '#C6C8CE', seasonal: '#C5A073' };
 
 function toLocalInput(v) {
   if (!v) return '';
